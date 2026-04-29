@@ -1,0 +1,3717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Philter Brewing Co. — Marrickville, Sydney</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,600;1,300&family=Syne:wght@700;800&family=Syne+Mono&display=swap" rel="stylesheet">
+
+  <style>
+    /* ============================================================
+       TOKENS	
+    ============================================================ */
+    :root {
+      --cream:  #F2ECD8;
+      --navy:   #002061;
+      --black:  #0C0C0C;
+      --amber:  #C8891A;
+      --white:  #FAF8F2;
+
+      --font-heading: 'Syne', sans-serif;
+      --font-body:    'Poppins', sans-serif;
+      --font-mono:    'Space Grotesk', monospace;
+
+      --pad: 48px;
+      --border: 2px solid var(--black);
+    }
+
+    @media (max-width: 768px) {
+      :root { --pad: 18px; }
+    }
+    @media (max-width: 480px) {
+      :root { --pad: 16px; }
+    }
+
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html { scroll-behavior: smooth; max-width: 100%; overflow-x: hidden; }
+
+    body {
+      background: var(--cream);
+      color: var(--black);
+      font-family: var(--font-body);
+      overflow-x: clip;
+    }
+
+    /* ============================================================
+       FILM GRAIN OVERLAY
+    ============================================================ */
+    #grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9997;
+      opacity: 0.45;
+      mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.09'/%3E%3C/svg%3E");
+      animation: grain 0.35s steps(2) infinite;
+    }
+
+    @keyframes grain {
+      0%   { transform: translate(0, 0); }
+      25%  { transform: translate(-3%, -2%); }
+      75%  { transform: translate(2%, 2%); }
+    }
+
+    /* ============================================================
+       NAVIGATION
+    ============================================================ */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
+      box-sizing: border-box;
+      z-index: 10001;
+      padding: 22px var(--pad);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(12, 12, 12, 0.45);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      transition: background 0.4s, padding 0.4s;
+    }
+
+    nav.scrolled {
+      background: rgba(12, 12, 12, 0.65);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      padding: 14px var(--pad);
+    }
+
+    .nav-logo {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 22px;
+      letter-spacing: 0.08em;
+      color: var(--cream);
+      text-decoration: none;
+      line-height: 1;
+      transition: color 0.4s;
+    }
+
+    nav.scrolled .nav-logo { color: var(--white); }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: bold;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--white);
+      position: relative;
+      transition: color 0.2s;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: currentColor;
+      transition: width 0.3s;
+    }
+
+    .nav-links a:hover { color: var(--amber); }
+    .nav-links a:hover::after { width: 100%; }
+
+    nav.scrolled .nav-links a { color: rgba(255,255,255,0.7); }
+    nav.scrolled .nav-links a:hover { color: var(--amber); }
+    .nav-links a.nav-active { color: var(--amber); }
+    .nav-links a.nav-active::after { width: 100%; }
+
+    .nav-cta {
+      background: var(--navy);
+      color: var(--white);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 12px 26px;
+      text-decoration: none;
+      border: var(--border);
+      border-color: var(--navy);
+      transition: all 0.2s;
+    }
+
+    .nav-cta:hover {
+      background: transparent;
+      color: var(--navy);
+    }
+
+    nav.scrolled .nav-cta {
+      background: var(--amber);
+      color: var(--black);
+      border-color: var(--amber);
+    }
+
+    nav.scrolled .nav-cta:hover {
+      background: transparent;
+      color: var(--amber);
+    }
+
+    /* ── Cart Icon ─────────────────────────────────────────────── */
+    .nav-cart {
+      display: flex; align-items: center; justify-content: center;
+      width: 44px; height: 44px;
+      color: rgba(255,255,255,0.85);
+      background: none; border: none;
+      cursor: pointer;
+      text-decoration: none; flex-shrink: 0;
+      transition: color 0.2s, filter 0.2s;
+      -webkit-tap-highlight-color: transparent;
+      position: relative;
+    }
+    .nav-cart:hover {
+      color: #0e7a8a;
+      filter: drop-shadow(0 0 8px rgba(14,122,138,0.65));
+    }
+    .nav-cart-badge {
+      position: absolute; top: -3px; right: -3px;
+      min-width: 17px; height: 17px; padding: 0 4px;
+      background: #0e7a8a; color: #fff;
+      font-family: var(--font-mono); font-size: 8px; font-weight: 800;
+      border-radius: 9px; display: flex; align-items: center; justify-content: center;
+      line-height: 1; pointer-events: none;
+      box-shadow: 0 0 10px rgba(14,122,138,0.55);
+    }
+
+    .nav-mobile-icons {
+      display: none;
+      align-items: center;
+      gap: 2px;
+    }
+
+    /* ── Hamburger ─────────────────────────────────────────────── */
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      padding: 0;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: opacity 0.2s;
+    }
+
+    .nav-hamburger:hover,
+    .nav-hamburger:active {
+      opacity: 0.75;
+    }
+
+    .nav-hamburger span {
+      display: block;
+      width: 24px;
+      height: 2.5px;
+      background: #ffffff;
+      border-radius: 2px;
+      transform-origin: center;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.8);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+                  opacity 0.2s ease;
+    }
+
+    .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ── Full-screen overlay ────────────────────────────────────── */
+    .nav-mobile-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--black);
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(18px, 4vh, 36px);
+      padding: 80px var(--pad) 40px;
+      overflow-y: auto;
+      visibility: hidden;
+      opacity: 0;
+      transform: translateY(-10px);
+      pointer-events: none;
+      transition:
+        opacity 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+        visibility 0s linear 0.32s;
+    }
+
+    .nav-mobile-overlay.open {
+      visibility: visible;
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+      transition:
+        opacity 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+        visibility 0s linear 0s;
+    }
+
+    .nav-mobile-overlay a {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: clamp(19px, 5.2vw, 26px);
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      color: var(--white);
+      text-decoration: none;
+      opacity: 0;
+      transform: translateY(14px);
+      -webkit-tap-highlight-color: transparent;
+      transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s;
+    }
+
+    .nav-mobile-overlay.open a             { opacity: 1; transform: translateY(0); }
+    .nav-mobile-overlay.open a:nth-child(1) { transition-delay: 0.06s; }
+    .nav-mobile-overlay.open a:nth-child(2) { transition-delay: 0.10s; }
+    .nav-mobile-overlay.open a:nth-child(3) { transition-delay: 0.14s; }
+    .nav-mobile-overlay.open a:nth-child(4) { transition-delay: 0.18s; }
+    .nav-mobile-overlay.open a:nth-child(5) { transition-delay: 0.22s; }
+    .nav-mobile-overlay.open a:nth-child(6) { transition-delay: 0.26s; }
+    .nav-mobile-overlay.open a:nth-child(7) { transition-delay: 0.30s; }
+
+    .nav-mobile-overlay a:active { color: var(--amber); }
+    .nav-mobile-overlay a:hover  { color: var(--amber); }
+    .nav-overlay-cta {
+      margin-top: 10px; display: inline-flex; align-items: center; justify-content: center;
+      width: 100%; max-width: 260px; padding: 16px 32px;
+      background: var(--amber); color: var(--black);
+      font-family: var(--font-mono); font-size: 11px; font-weight: 800;
+      letter-spacing: 0.22em; text-transform: uppercase; text-decoration: none;
+      border-radius: 4px; opacity: 0; transform: translateY(14px);
+      transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.16,1,0.3,1), background 0.2s;
+    }
+    .nav-mobile-overlay.open .nav-overlay-cta { opacity: 1; transform: translateY(0); transition-delay: 0.34s; }
+    .nav-overlay-cta:hover { background: var(--cream) !important; }
+
+    @media (max-width: 768px) {
+      .nav-links,
+      .nav-cta { display: none; }
+      .nav-mobile-icons { display: flex; }
+      .nav-hamburger { display: flex; }
+
+      /* On mobile: logo pushes to left, cart + hamburger sit tight on the right */
+      .nav-logo { margin-right: auto; }
+      .nav-cart  { margin-left: 0; }
+
+      nav {
+        padding: 16px var(--pad);
+        gap: 4px;
+      }
+
+      nav.scrolled {
+        padding: 12px var(--pad);
+      }
+    }
+
+    /* ============================================================
+       HERO
+    ============================================================ */
+    #hero {
+      min-height: 100vh;
+      background: var(--black);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 var(--pad) 52px;
+      overflow: hidden;
+    }
+
+    /* ── VIDEO BACKGROUND ── */
+    .hero-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      z-index: 0;
+    }
+    .hero-video-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(
+        to bottom,
+        rgba(0,0,0,0.28) 0%,
+        rgba(0,0,0,0.15) 45%,
+        rgba(0,0,0,0.62) 100%
+      );
+    }
+
+    .hero-line {
+      position: absolute;
+      top: 0;
+      right: 200px;
+      width: 1px;
+      height: 100%;
+      background: linear-gradient(to bottom, transparent, rgba(200,137,26,0.55) 40%, transparent);
+      z-index: 2;
+    }
+
+    .hero-ghost {
+      position: absolute;
+      bottom: -8vw;
+      right: -1vw;
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: clamp(120px, 28vw, 420px);
+      color: transparent;
+      -webkit-text-stroke: 1.5px rgba(255,255,255,0.07);
+      z-index: 2;
+      pointer-events: none;
+      user-select: none;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      will-change: transform;
+      transition: opacity 1s;
+    }
+
+    .hero-footer {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      border-top: 1px solid rgba(255,255,255,0.2);
+      padding-top: 20px;
+      transition: opacity 0.8s;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-info {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      line-height: 2;
+      color: rgba(255,255,255,0.65);
+    }
+
+
+    body.will-animate .hero-mark    { opacity: 0; transform: translateY(calc(-50% + 20px)); }
+    body.will-animate .hero-footer  { opacity: 0; }
+    body.will-animate .hero-ghost   { opacity: 0; }
+    body.loaded .hero-mark          { opacity: 1; transform: translateY(-50%); }
+    body.loaded .hero-footer        { opacity: 1; }
+    body.loaded .hero-ghost         { opacity: 1; }
+
+    /* Mobile hero image (replaces video on mobile) */
+    .hero-image-mobile {
+      display: none;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+    }
+
+    .hero-image-mobile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+    }
+
+    @media (max-width: 768px) {
+      #hero {
+        padding-bottom: 40px;
+        background: var(--black);
+      }
+.hero-image-mobile { display: block; }
+      .hero-video { display: none; }
+      .hero-line { display: none; }
+      .hero-footer { flex-direction: column; gap: 20px; align-items: flex-start; }
+    }
+
+    /* ============================================================
+       MARQUEE TICKER
+    ============================================================ */
+    .ticker {
+      background: var(--navy);
+      color: var(--white);
+      padding: 14px 0;
+      overflow: hidden;
+      border-top: var(--border);
+      border-bottom: var(--border);
+    }
+
+    .ticker-track {
+      display: inline-flex;
+      white-space: nowrap;
+      animation: tickr 28s linear infinite;
+    }
+
+    .ticker-track:hover { animation-play-state: paused; }
+
+    .ticker-item {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 0 32px;
+    }
+
+    .ticker-dot { color: var(--amber); }
+
+    @keyframes tickr {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ============================================================
+       SECTION SHARED UTILITIES
+    ============================================================ */
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .section-label::before {
+      content: '';
+      display: block;
+      width: 28px;
+      height: 1px;
+      background: var(--amber);
+      flex-shrink: 0;
+    }
+
+    .divider {
+      width: 100%;
+      height: 2px;
+      background: var(--black);
+    }
+
+    /* ============================================================
+       BEERS — POKÉMON CARD STYLE CAROUSEL
+    ============================================================ */
+    #beers {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 0 64px;
+      position: relative;
+      overflow: visible;
+      transition: background-color 0.85s cubic-bezier(0.4, 0, 0.2, 1);
+      background-color: #0d1117;
+    }
+
+    /* CRT scanlines */
+    #beers::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent 0px, transparent 3px,
+        rgba(0,0,0,0.13) 3px, rgba(0,0,0,0.13) 4px
+      );
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Section header */
+    .beers-head {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .beers-head-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.36em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.28);
+      margin-bottom: 6px;
+    }
+
+    .beers-head-title {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: clamp(30px, 4.5vw, 52px);
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.9);
+      line-height: 1;
+    }
+
+    /* ── SCROLL TRACK ── */
+    #beers-scroller {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      overflow-x: scroll;
+      overflow-y: visible;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-x;
+      scrollbar-width: none;
+    }
+
+    #beers-scroller::-webkit-scrollbar { display: none; }
+
+    .beers-track {
+      display: inline-flex;
+      align-items: center;
+      padding: 80px calc(50vw - 160px);
+      gap: 28px;
+    }
+
+    /* ── CARD WRAPPER ── */
+    .beer-card-wrap {
+      scroll-snap-align: center;
+      flex-shrink: 0;
+      perspective: 900px;
+      cursor: pointer;
+      transition: opacity 0.3s ease;
+    }
+
+    /* Interactive dimming: non-hovered cards fade when track is hovered */
+    .beers-track:hover .beer-card-wrap { opacity: 0.42; }
+    .beers-track:hover .beer-card-wrap:hover { opacity: 1; }
+
+    /* ── THE POKÉMON CARD ── */
+    .beer-card {
+      width: 300px;
+      height: 440px;
+      border-radius: 18px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      transform-style: preserve-3d;
+      transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(0.86);
+      transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+                  box-shadow 0.5s;
+      will-change: transform;
+      border: 4px solid var(--card-border, #888);
+      box-shadow: 0 0 0 2px rgba(0,0,0,0.6),
+                  inset 0 0 0 2px rgba(255,255,255,0.1),
+                  0 18px 55px rgba(0,0,0,0.65);
+      overflow: hidden;
+      background: var(--card-bg, #1a1a1a);
+      outline: 2px solid rgba(255,255,255,0.07);
+      outline-offset: -7px;
+      user-select: none;
+    }
+
+    .beer-card.is-active {
+      transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(1);
+      box-shadow: 0 0 0 2px rgba(0,0,0,0.6),
+                  inset 0 0 0 2px rgba(255,255,255,0.18),
+                  0 32px 90px rgba(0,0,0,0.85),
+                  0 0 70px var(--card-glow, rgba(200,137,26,0.45));
+      cursor: default;
+    }
+
+    /* ── HOLOGRAPHIC SHINE ── */
+    .beer-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      z-index: 20;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.35s;
+      background: linear-gradient(
+        115deg,
+        transparent 20%,
+        rgba(255,255,255,0.03) 28%,
+        rgba(255,230,100,0.09) 36%,
+        rgba(200,100,255,0.07) 42%,
+        rgba(100,210,255,0.08) 48%,
+        rgba(255,255,255,0.04) 56%,
+        transparent 66%
+      );
+      background-size: 300% 300%;
+      background-position: var(--hx, 50%) var(--hy, 50%);
+      mix-blend-mode: screen;
+    }
+
+    .beer-card.is-active::before,
+    .beer-card:hover::before { opacity: 1; }
+
+    /* Sparkle dot highlight */
+    .beer-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      z-index: 21;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.35s;
+      background: radial-gradient(
+        ellipse 90px 90px at var(--hx, 50%) var(--hy, 50%),
+        rgba(255,255,255,0.14), transparent 70%
+      );
+      mix-blend-mode: screen;
+    }
+
+    .beer-card.is-active::after,
+    .beer-card:hover::after { opacity: 1; }
+
+    /* ── CARD HEADER ── */
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px 9px;
+      background: var(--card-border, #555);
+      flex-shrink: 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    .card-header-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-basic-badge {
+      font-family: var(--font-mono);
+      font-size: 7px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(0,0,0,0.55);
+      background: rgba(255,255,255,0.32);
+      padding: 2px 7px;
+      border-radius: 3px;
+      border: 1px solid rgba(0,0,0,0.12);
+    }
+
+    .card-header-name {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+      color: rgba(255,255,255,0.95);
+      text-shadow: 0 1px 4px rgba(0,0,0,0.45);
+      line-height: 1;
+    }
+
+    .card-hp {
+      font-family: var(--font-mono);
+      font-size: 7.5px;
+      letter-spacing: 0.08em;
+      color: rgba(255,255,255,0.7);
+      text-align: right;
+      line-height: 1.2;
+    }
+
+    .card-hp strong {
+      font-size: 17px;
+      letter-spacing: -0.02em;
+      color: rgba(255,255,255,0.95);
+      line-height: 1;
+      display: block;
+      font-family: var(--font-heading);
+      font-weight: 800;
+    }
+
+    /* ── ILLUSTRATION ── */
+    .card-illustration {
+      height: 200px;
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: var(--card-ill, rgba(240,240,240,0.92));
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      border-top: 2px solid rgba(0,0,0,0.25);
+      border-bottom: 2px solid rgba(0,0,0,0.25);
+    }
+
+    .card-illustration::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 65% 75% at 50% 25%, rgba(255,255,255,0.35), transparent 65%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .card-illustration::after {
+      content: '';
+      position: absolute;
+      inset: 5px;
+      border: 1px dashed rgba(0,0,0,0.12);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .card-can {
+      height: 92%;
+      width: auto;
+      object-fit: contain;
+      position: relative;
+      z-index: 2;
+      filter: drop-shadow(0 14px 32px rgba(0,0,0,0.55));
+      pointer-events: none;
+      display: block;
+    }
+
+    .beer-card.is-active .card-can {
+      animation: pokéFloat 3.4s ease-in-out infinite;
+    }
+
+    @keyframes pokéFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50%       { transform: translateY(-10px) rotate(0.6deg); }
+    }
+
+    /* ── TYPE / STYLE BAR ── */
+    .card-type-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 12px;
+      min-height: 22px;
+      flex-shrink: 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      background: rgba(0,0,0,0.22);
+    }
+
+    .card-type-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--card-border, #888);
+      border: 1.5px solid rgba(255,255,255,0.28);
+      flex-shrink: 0;
+    }
+
+    .card-style-lbl {
+      font-family: var(--font-mono);
+      font-size: 7px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.38);
+      padding: 6px 0;
+    }
+
+    /* ── CARD BODY ── */
+    .card-body {
+      padding: 10px 13px 8px;
+      flex: 1;
+      min-height: 0;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.22), rgba(0,0,0,0.48));
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-move-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 3px;
+    }
+
+    .card-move-name {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.82);
+    }
+
+    .card-move-dmg {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 19px;
+      color: rgba(255,255,255,0.88);
+      line-height: 1;
+    }
+
+    .card-move-desc {
+      font-size: 9px;
+      font-weight: 300;
+      line-height: 1.55;
+      color: rgba(255,255,255,0.38);
+      margin-bottom: 8px;
+      flex: 1;
+    }
+
+    /* Stat bars */
+    .card-stats {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .card-stat-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .card-stat-lbl {
+      font-family: var(--font-mono);
+      font-size: 6px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.25);
+      width: 52px;
+      flex-shrink: 0;
+    }
+
+    .card-stat-track {
+      flex: 1;
+      height: 3px;
+      background: rgba(255,255,255,0.07);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .card-stat-fill {
+      height: 100%;
+      border-radius: 2px;
+      background: var(--card-border, var(--amber));
+      transition: width 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* ── CARD FOOTER ── */
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 12px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      background: rgba(0,0,0,0.42);
+      flex-shrink: 0;
+    }
+
+    .card-weakness-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .card-weakness-item {
+      font-family: var(--font-mono);
+      font-size: 5.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.18);
+      line-height: 1.4;
+    }
+
+    .card-weakness-item strong {
+      display: block;
+      font-size: 8px;
+      color: rgba(255,255,255,0.42);
+    }
+
+    .card-num {
+      font-family: var(--font-mono);
+      font-size: 7px;
+      letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.16);
+    }
+
+    /* ── NAV ROW ── */
+    .beers-nav {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .beers-arrow {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255,255,255,0.18);
+      background: rgba(0,0,0,0.35);
+      backdrop-filter: blur(6px);
+      color: rgba(255,255,255,0.65);
+      font-size: 16px;
+      font-family: var(--font-mono);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.15s;
+    }
+
+    .beers-arrow:hover {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: var(--black);
+      transform: scale(1.1);
+    }
+
+    .beers-arrow:active { transform: scale(0.93); }
+
+    .beers-dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 16px;
+    }
+
+    .beers-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255,255,255,0.24);
+      background: transparent;
+      cursor: pointer;
+      padding: 0;
+      transition: background 0.3s, border-color 0.3s, transform 0.3s;
+    }
+
+    .beers-dot.active {
+      background: var(--amber);
+      border-color: var(--amber);
+      transform: scale(1.5);
+    }
+
+    /* ── ACTIVE BEER NAME STRIP ── */
+    .beers-active-info {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      margin-top: 18px;
+      padding: 0 var(--pad);
+      transition: opacity 0.22s, transform 0.22s;
+    }
+
+    .beers-active-info.fade-out {
+      opacity: 0;
+      transform: translateY(9px);
+    }
+
+    .beers-active-name {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: clamp(26px, 4vw, 46px);
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.9);
+      line-height: 1;
+    }
+
+    .beers-active-sub {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+      margin-top: 5px;
+    }
+
+    .beers-shop-cta {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 11px 28px;
+      border: 1.5px solid rgba(255,255,255,0.2);
+      color: rgba(255,255,255,0.6);
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
+      border-radius: 2px;
+    }
+
+    .beers-shop-cta:hover {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: var(--black);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      /* Fix 4: card 260px → half = 130px → correct left/right padding */
+      .beers-track { padding: 64px calc(50vw - 130px); gap: 18px; }
+      .beer-card { width: 260px; height: 382px; }
+      .card-illustration { height: 174px; }
+      .beers-arrow { width: 42px; height: 42px; font-size: 14px; }
+      /* Fix 4: tell scroll-snap where center is so first/last cards snap flush */
+      #beers-scroller { scroll-padding-inline: calc(50% - 130px); }
+    }
+
+    @media (max-width: 480px) {
+      /* Fix 4: card 224px → half = 112px */
+      .beers-track { padding: 56px calc(50vw - 112px); gap: 14px; }
+      .beer-card { width: 224px; height: 330px; }
+      .card-illustration { height: 150px; }
+      .card-header-name { font-size: 13px; }
+      .card-hp strong { font-size: 14px; }
+      #beers-scroller { scroll-padding-inline: calc(50% - 112px); }
+    }
+
+    /* ============================================================
+       ABOUT — Redesigned
+    ============================================================ */
+    #about {
+      background: var(--black);
+      color: var(--cream);
+      padding: 100px var(--pad) 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Scanline overlay — matches venue section */
+    #about::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent 0px,
+        transparent 39px,
+        rgba(255,255,255,0.018) 39px,
+        rgba(255,255,255,0.018) 40px
+      );
+    }
+
+    /* Amber corner-bracket decorations — top-left */
+    #about::after {
+      content: '';
+      position: absolute;
+      top: 32px; left: var(--pad);
+      width: 36px; height: 36px;
+      border-top: 2px solid var(--amber);
+      border-left: 2px solid var(--amber);
+      pointer-events: none; z-index: 1;
+      opacity: 0.55;
+    }
+
+    /* ── TOP HERO ROW ── */
+    .about-hero {
+      position: relative; z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 48px;
+      align-items: end;
+      padding-bottom: 60px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .about-hero-left { min-width: 0; }
+
+    .about-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 24px;
+    }
+    .about-eyebrow::before {
+      content: '';
+      display: block;
+      width: 28px; height: 1px;
+      background: var(--amber);
+      flex-shrink: 0;
+    }
+
+    .about-heading {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: clamp(38px, 5.2vw, 86px);
+      line-height: 0.88;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      color: var(--cream);
+      overflow-wrap: break-word;
+      word-break: break-word;
+    }
+
+    .about-heading em {
+      font-style: italic;
+      color: var(--amber);
+      display: block;
+    }
+
+    /* Terminal badge — top right of hero */
+    .about-terminal-badge {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex-shrink: 0;
+      align-self: flex-start;
+      padding-top: 8px;
+    }
+    .about-terminal-line {
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.28);
+      white-space: nowrap;
+    }
+    .about-terminal-line span {
+      color: var(--amber);
+      margin-left: 6px;
+    }
+
+    /* ── BOTTOM ROW — body copy + stats ── */
+    .about-bottom {
+      position: relative; z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+    }
+
+    /* Left: body copy */
+    .about-copy {
+      padding: 52px 56px 80px 0;
+      border-right: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .about-body {
+      font-family: var(--font-body);
+      font-size: 16px;
+      font-weight: 300;
+      line-height: 1.9;
+      color: rgba(242,236,216,0.62);
+      max-width: 480px;
+      overflow-wrap: break-word;
+    }
+
+    .about-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 32px;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--amber);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(200,137,26,0.35);
+      padding-bottom: 4px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .about-cta:hover { color: var(--cream); border-color: var(--cream); }
+    .about-cta::after { content: '→'; transition: transform 0.2s; }
+    .about-cta:hover::after { transform: translateX(4px); }
+
+    /* Right: stats as terminal readouts */
+    .about-stats {
+      padding: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .stat {
+      padding: 40px 32px;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      position: relative;
+    }
+    .stat:nth-child(odd)  { border-right: 1px solid rgba(255,255,255,0.07); }
+    .stat:nth-last-child(-n+2) { border-bottom: none; }
+
+    /* Amber corner bracket on each stat */
+    .stat::before {
+      content: '';
+      position: absolute;
+      top: 14px; left: 14px;
+      width: 10px; height: 10px;
+      border-top: 1.5px solid var(--amber);
+      border-left: 1.5px solid var(--amber);
+      opacity: 0.4;
+    }
+
+    .stat-label {
+      font-family: var(--font-mono);
+      font-size: 8px;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+      margin-bottom: 12px;
+    }
+
+    .stat-number {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: clamp(36px, 3.8vw, 60px);
+      line-height: 1;
+      letter-spacing: -0.04em;
+      color: var(--cream);
+    }
+
+    .stat-number em {
+      color: var(--amber);
+      font-style: normal;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      #about { padding: 80px var(--pad) 0; }
+
+      .about-hero {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+      .about-terminal-badge { display: none; }
+
+      .about-bottom {
+        grid-template-columns: 1fr;
+      }
+      .about-copy {
+        padding: 40px 0 40px;
+        border-right: none;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+      }
+      .about-body { max-width: 100%; }
+      .about-stats { padding-top: 8px; }
+    }
+
+    @media (max-width: 480px) {
+      #about { padding: 64px var(--pad) 0; }
+
+      .about-heading { font-size: clamp(32px, 9vw, 52px); }
+
+      .about-hero { padding-bottom: 40px; }
+
+      .about-copy { padding: 32px 0 32px; }
+
+      .stat { padding: 28px 20px; }
+      .stat-number { font-size: clamp(30px, 8vw, 48px); }
+    }
+
+    /* ============================================================
+       VENUE
+    ============================================================ */
+    #venue {
+      background: var(--navy);
+      color: var(--white);
+      padding: 100px var(--pad);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .venue-scanlines {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent 0px,
+        transparent 39px,
+        rgba(255,255,255,0.025) 39px,
+        rgba(255,255,255,0.025) 40px
+      );
+    }
+
+    .venue-heading {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: clamp(48px, 6.5vw, 100px);
+      line-height: 0.88;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      position: relative;
+      z-index: 1;
+    }
+
+    .venue-heading em {
+      font-style: italic;
+      color: var(--amber);
+    }
+
+    .venue-details {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .venue-detail-row {
+      border-top: 1px solid rgba(255,255,255,0.15);
+      padding-top: 24px;
+    }
+
+    .venue-detail-label {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 10px;
+    }
+
+    .venue-detail-value {
+      font-size: 14px;
+      font-weight: 300;
+      line-height: 1.8;
+      color: rgba(255,255,255,0.75);
+    }
+
+    .venue-detail-value a {
+      color: var(--amber);
+      text-decoration: none;
+    }
+
+    @media (max-width: 768px) {
+      #venue {
+        grid-template-columns: 1fr;
+        gap: 36px;
+        padding: 64px var(--pad);
+      }
+    }
+
+    /* ============================================================
+       MENU
+    ============================================================ */
+    #menu {
+      padding: 100px var(--pad);
+      display: flex;
+      align-items: center;
+      gap: 80px;
+    }
+
+    .menu-card {
+      width: 300px;
+      flex-shrink: 0;
+      border: 3.5px solid var(--black);
+      border-radius: 14px;
+      background: #EDE6C8;
+      padding: 36px 28px 28px;
+      position: relative;
+      box-shadow: 7px 7px 0 var(--black);
+    }
+
+    .menu-card::before {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      border: 1.5px solid var(--black);
+      border-radius: 8px;
+      pointer-events: none;
+    }
+
+    .menu-card-title {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 36px;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      margin-bottom: 26px;
+    }
+
+    .menu-section-label {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin: 18px 0 10px;
+    }
+
+    .menu-items { list-style: none; }
+
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 10px 0;
+      border-bottom: 1px dashed rgba(0,0,0,0.18);
+      font-size: 13px;
+    }
+
+    .menu-item:last-child { border-bottom: none; }
+
+    .menu-item-name  { font-weight: 500; }
+    .menu-item-desc  { font-size: 10px; color: #888; font-weight: 300; }
+    .menu-item-price {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      flex-shrink: 0;
+      margin-left: 14px;
+    }
+
+    .menu-card-footer {
+      margin-top: 26px;
+      text-align: center;
+      border-top: 1.5px solid var(--black);
+      padding-top: 18px;
+    }
+
+    .menu-card-brand  { font-family: var(--font-heading); font-weight: 800; font-size: 18px; letter-spacing: 0.05em; text-transform: uppercase; }
+    .menu-card-sub    { font-family: var(--font-heading); font-weight: 700; font-size: 14px; text-transform: uppercase; }
+    .menu-card-handle { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.1em; color: #aaa; margin-top: 3px; }
+
+    .menu-copy { flex: 1; min-width: 0; }
+
+    .menu-copy h2 {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: clamp(40px, 5.5vw, 72px);
+      line-height: 0.9;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .menu-copy h2 em {
+      font-style: italic;
+      color: var(--navy);
+    }
+
+    .menu-copy p {
+      font-size: 15px;
+      font-weight: 300;
+      line-height: 1.9;
+      color: #555;
+      max-width: 400px;
+    }
+
+    .menu-cta {
+      display: inline-block;
+      margin-top: 36px;
+      padding: 15px 36px;
+      background: var(--navy);
+      color: var(--white);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 2px solid var(--navy);
+      transition: all 0.2s;
+    }
+
+    .menu-cta:hover {
+      background: transparent;
+      color: var(--navy);
+    }
+
+    @media (max-width: 900px) {
+      #menu {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 40px;
+        padding: 64px var(--pad);
+      }
+
+      .menu-card { width: 100%; max-width: 360px; }
+    }
+
+    @media (max-width: 480px) {
+      .menu-card { width: 100%; max-width: 100%; }
+    }
+
+    /* ============================================================
+       BOOKING CTA
+    ============================================================ */
+    #cta {
+      background: var(--black);
+      padding: 120px var(--pad);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-ghost {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: clamp(80px, 24vw, 360px);
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(255,255,255,0.04);
+      pointer-events: none;
+      white-space: nowrap;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+    }
+
+    .cta-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 28px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-heading {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: clamp(52px, 10vw, 140px);
+      line-height: 0.88;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 56px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-heading em {
+      font-style: italic;
+      color: var(--amber);
+    }
+
+    .cta-button {
+      display: inline-block;
+      padding: 20px 64px;
+      background: var(--amber);
+      color: var(--black);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 2px solid var(--amber);
+      transition: all 0.25s;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-button:hover {
+      background: transparent;
+      color: var(--amber);
+    }
+
+    @media (max-width: 480px) {
+      #cta { padding: 90px var(--pad); }
+      .cta-button { padding: 16px 40px; }
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer {
+      background: var(--navy);
+      color: var(--white);
+      padding: 70px var(--pad) 40px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .footer-brand-name {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 22px;
+      letter-spacing: 0.08em;
+      color: var(--white);
+    }
+
+    .footer-tagline {
+      font-size: 13px;
+      font-weight: 300;
+      line-height: 1.75;
+      color: rgba(255,255,255,0.45);
+      margin-top: 18px;
+      max-width: 280px;
+    }
+
+    .footer-col h4 {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 20px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .footer-col a {
+      text-decoration: none;
+      color: rgba(255,255,255,0.5);
+      font-size: 13px;
+      font-weight: 300;
+      transition: color 0.2s;
+    }
+
+    .footer-col a:hover { color: var(--white); }
+
+    .footer-bottom {
+      padding-top: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-bottom p {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.25);
+    }
+
+    @media (max-width: 900px) {
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 36px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      /* Fix 6: 2-column footer on small screens — halves vertical height */
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 24px 20px;
+      }
+      /* Brand col spans full width so logo + tagline stay readable */
+      .footer-grid > *:first-child {
+        grid-column: 1 / -1;
+      }
+
+      footer { padding: 48px var(--pad) 28px; }
+    }
+
+    /* ============================================================
+       SCROLL REVEAL ANIMATIONS
+    ============================================================ */
+    .reveal,
+    .reveal-2,
+    .reveal-3 {
+      transition: opacity 0.85s ease, transform 0.85s ease;
+    }
+
+    .reveal-2 { transition-delay: 0.12s; }
+    .reveal-3 { transition-delay: 0.24s; }
+
+    body.will-animate .reveal,
+    body.will-animate .reveal-2,
+    body.will-animate .reveal-3 {
+      opacity: 0;
+      transform: translateY(28px);
+    }
+
+    .reveal.is-visible,
+    .reveal-2.is-visible,
+    .reveal-3.is-visible {
+      opacity: 1 !important;
+      transform: translateY(0) !important;
+    }
+
+    /* ============================================================
+       BEER MODAL OVERLAY
+    ============================================================ */
+    /* ── PRODUCT MODAL OVERLAY ───────────────────────────────────── */
+    #beer-modal {
+      position: fixed; inset: 0; z-index: 10002;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(0,0,0,0); backdrop-filter: blur(0px);
+      -webkit-backdrop-filter: blur(0px); pointer-events: none;
+      transition: background 0.35s, backdrop-filter 0.35s;
+      padding: 16px;
+    }
+    #beer-modal.open {
+      background: rgba(0,0,0,0.78); backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px); pointer-events: all;
+    }
+
+    /* ── PRODUCT SHEET (2-col desktop / stacked mobile) ── */
+    .product-sheet {
+      display: flex; flex-direction: column;
+      width: 100%; max-width: 900px; max-height: 92vh;
+      background: var(--cream); border-radius: 20px;
+      overflow: hidden; position: relative;
+      transform: scale(0.94) translateY(24px); opacity: 0;
+      transition: transform 0.42s cubic-bezier(0.16,1,0.3,1), opacity 0.3s ease;
+      pointer-events: none;
+    }
+    #beer-modal.open .product-sheet {
+      transform: scale(1) translateY(0); opacity: 1; pointer-events: all;
+    }
+    @media (min-width: 720px) {
+      .product-sheet { flex-direction: row; max-height: 86vh; }
+    }
+
+    /* ── LEFT: CARD PANEL ── */
+    .product-card-panel {
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; position: relative; overflow: hidden;
+      padding: 32px 24px 28px;
+      background: #0a0a10;
+    }
+    @media (min-width: 720px) { .product-card-panel { width: 360px; } }
+    @media (max-width: 719px) { .product-card-panel { padding: 24px 20px 20px; } }
+
+    /* Close button sits in left panel */
+    .product-close {
+      position: absolute; top: 12px; right: 12px; z-index: 30;
+      width: 32px; height: 32px; border-radius: 50%;
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.22);
+      color: rgba(255,255,255,0.85); font-size: 15px; line-height: 1;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s;
+    }
+    .product-close:hover { background: rgba(255,255,255,0.22); }
+
+    /* ── INLINE PRODUCT CARD (Pokémon style) ── */
+    .product-pokemon-card {
+      width: 280px; height: 410px; border-radius: 16px;
+      position: relative; display: flex; flex-direction: column;
+      border: 4px solid var(--card-border, #888);
+      box-shadow: 0 0 0 2px rgba(0,0,0,0.65),
+                  inset 0 0 0 2px rgba(255,255,255,0.18),
+                  0 24px 80px rgba(0,0,0,0.9),
+                  0 0 70px var(--card-glow, rgba(200,137,26,0.5));
+      overflow: hidden; background: #1a1a1a;
+      outline: 2px solid rgba(255,255,255,0.07); outline-offset: -6px;
+      transform-style: preserve-3d;
+      transform: rotateX(var(--prx,0deg)) rotateY(var(--pry,0deg));
+      transition: transform 0.18s ease;
+      cursor: grab; will-change: transform;
+    }
+    @media (max-width: 719px) {
+      .product-pokemon-card { width: 200px; height: 294px; }
+    }
+
+    /* Holographic shine */
+    .product-pokemon-card::before {
+      content: ''; position: absolute; inset: 0; border-radius: 12px;
+      z-index: 20; pointer-events: none;
+      background: linear-gradient(115deg,
+        transparent 20%, rgba(255,255,255,0.03) 28%,
+        rgba(255,230,100,0.09) 36%, rgba(200,100,255,0.07) 42%,
+        rgba(100,210,255,0.08) 48%, rgba(255,255,255,0.04) 56%, transparent 66%);
+      background-size: 300% 300%;
+      background-position: var(--phx,50%) var(--phy,50%);
+      mix-blend-mode: screen; opacity: 1;
+    }
+    /* Sparkle highlight */
+    .product-pokemon-card::after {
+      content: ''; position: absolute; inset: 0; border-radius: 12px;
+      z-index: 21; pointer-events: none;
+      background: radial-gradient(ellipse 80px 80px at var(--phx,50%) var(--phy,50%),
+        rgba(255,255,255,0.13), transparent 70%);
+      mix-blend-mode: screen;
+    }
+
+    /* Card sections — reuse existing card-* classes */
+    .product-pokemon-card .card-illustration {
+      flex: 1; height: auto;
+    }
+    @media (max-width: 719px) {
+      .product-pokemon-card .card-header-name { font-size: 12px; }
+      .product-pokemon-card .card-hp strong   { font-size: 13px; }
+      .product-pokemon-card .card-move-name   { font-size: 10px; }
+      .product-pokemon-card .card-move-dmg    { font-size: 15px; }
+      .product-pokemon-card .card-move-desc   { font-size: 8px; }
+      .product-pokemon-card .card-style-lbl   { font-size: 6px; }
+      .product-pokemon-card .card-illustration { min-height: 100px; }
+    }
+
+    /* ── RIGHT: DETAIL PANEL ── */
+    .product-details {
+      flex: 1; display: flex; flex-direction: column;
+      overflow-y: auto; padding: 28px 26px 20px;
+      background: var(--cream); -webkit-overflow-scrolling: touch;
+    }
+    @media (max-width: 719px) { .product-details { padding: 18px 18px 120px; } }
+
+    .product-eyebrow {
+      font-family: var(--font-mono); font-size: 8.5px;
+      letter-spacing: 0.32em; text-transform: uppercase;
+      color: var(--amber); margin-bottom: 5px;
+    }
+    .product-name {
+      font-family: var(--font-heading); font-weight: 800;
+      font-size: clamp(24px, 4vw, 40px); letter-spacing: -0.03em;
+      text-transform: uppercase; color: var(--black); line-height: 1;
+      margin-bottom: 10px;
+    }
+    .product-rating {
+      display: flex; align-items: center; gap: 7px; margin-bottom: 10px;
+    }
+    .product-stars { font-size: 13px; letter-spacing: 1px; color: var(--amber); }
+    .product-rating-score { font-family: var(--font-heading); font-weight: 800; font-size: 14px; color: var(--black); }
+    .product-rating-source { font-family: var(--font-mono); font-size: 7.5px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(0,0,0,0.38); }
+    .product-award {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--navy); color: var(--white);
+      font-family: var(--font-mono); font-size: 8px; letter-spacing: 0.16em;
+      text-transform: uppercase; padding: 5px 10px; border-radius: 4px;
+      margin-bottom: 14px; width: fit-content;
+    }
+    .product-stat-row { display: flex; gap: 7px; margin-bottom: 16px; flex-wrap: wrap; }
+    .product-stat {
+      display: flex; flex-direction: column; align-items: center;
+      padding: 7px 12px; background: rgba(0,0,0,0.06);
+      border: 1px solid rgba(0,0,0,0.1); border-radius: 8px; min-width: 62px;
+    }
+    .product-stat-val {
+      font-family: var(--font-heading); font-weight: 800;
+      font-size: 17px; letter-spacing: -0.02em; color: var(--black); line-height: 1;
+    }
+    .product-stat-lbl {
+      font-family: var(--font-mono); font-size: 7px; letter-spacing: 0.16em;
+      text-transform: uppercase; color: rgba(0,0,0,0.42); margin-top: 3px;
+    }
+    .product-flavour-label {
+      font-family: var(--font-mono); font-size: 7.5px; letter-spacing: 0.26em;
+      text-transform: uppercase; color: rgba(0,0,0,0.38); margin-bottom: 7px;
+    }
+    .product-flavour-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 14px; }
+    .product-chip {
+      font-family: var(--font-mono); font-size: 8.5px; letter-spacing: 0.12em;
+      text-transform: uppercase; padding: 4px 11px; border-radius: 20px; border: 1px solid;
+    }
+    .product-hops { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 16px; }
+    .product-hop {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-family: var(--font-mono); font-size: 8px; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--black);
+      background: rgba(0,0,0,0.05); border: 1px solid rgba(0,0,0,0.1);
+      padding: 4px 9px; border-radius: 4px;
+    }
+    .product-desc {
+      font-family: var(--font-body); font-size: 13.5px; line-height: 1.6;
+      color: rgba(0,0,0,0.62); margin-bottom: 16px;
+    }
+    .product-pairing {
+      display: flex; align-items: flex-start; gap: 8px;
+      background: rgba(0,0,0,0.04); border-left: 3px solid var(--amber);
+      padding: 9px 12px; border-radius: 0 5px 5px 0; margin-bottom: 20px;
+    }
+    .product-pairing-label {
+      font-family: var(--font-mono); font-size: 7.5px; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--amber); flex-shrink: 0; padding-top: 1px;
+    }
+    .product-pairing-text {
+      font-family: var(--font-body); font-size: 13px; color: rgba(0,0,0,0.58); line-height: 1.45;
+    }
+
+    /* ── DESKTOP PURCHASE CONTROLS ── */
+    .product-purchase-desktop {
+      display: none; flex-direction: column; gap: 9px;
+      margin-top: auto; padding-top: 18px; border-top: 1px solid rgba(0,0,0,0.1);
+    }
+    @media (min-width: 720px) { .product-purchase-desktop { display: flex; } }
+    .product-size-row { display: flex; gap: 7px; }
+    .product-size-btn {
+      flex: 1; padding: 9px 8px; background: transparent;
+      border: 1.5px solid rgba(0,0,0,0.15); border-radius: 6px;
+      cursor: pointer; transition: all 0.18s; text-align: center;
+    }
+    .product-size-btn:hover { border-color: var(--navy); }
+    .product-size-btn.selected { background: var(--navy); border-color: var(--navy); color: var(--white); }
+    .product-size-name { font-family: var(--font-heading); font-weight: 800; font-size: 13px; display: block; }
+    .product-size-price { font-family: var(--font-mono); font-size: 8.5px; display: block; margin-top: 2px; opacity: 0.65; }
+    .product-add-btn {
+      display: flex; align-items: center; justify-content: center;
+      width: 100%; padding: 14px 20px;
+      background: var(--amber); color: var(--black);
+      font-family: var(--font-mono); font-size: 10px; font-weight: 800;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      border: none; border-radius: 6px; cursor: pointer; text-decoration: none;
+      transition: background 0.18s, transform 0.18s;
+    }
+    .product-add-btn:hover { background: var(--navy); color: var(--white); transform: translateY(-1px); }
+    .product-free-shipping {
+      font-family: var(--font-mono); font-size: 8px; letter-spacing: 0.16em;
+      text-transform: uppercase; color: rgba(0,0,0,0.36); text-align: center;
+    }
+    .product-free-shipping strong { color: rgba(0,0,0,0.7); }
+
+    /* ── MOBILE STICKY PURCHASE BAR ── */
+    .product-sticky-bar {
+      display: none;
+      position: sticky; bottom: 0; left: 0; right: 0;
+      background: var(--cream); border-top: 1px solid rgba(0,0,0,0.12);
+      padding: 11px 16px; box-shadow: 0 -6px 24px rgba(0,0,0,0.1); z-index: 10;
+      flex-shrink: 0;
+    }
+    @media (max-width: 719px) { .product-sticky-bar { display: block; } }
+    .sticky-bar-inner { display: flex; align-items: center; gap: 8px; }
+    .sticky-bar-info { flex: 1; min-width: 0; }
+    .sticky-bar-name {
+      font-family: var(--font-heading); font-weight: 800; font-size: 14px;
+      text-transform: uppercase; color: var(--black);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .sticky-bar-price {
+      font-family: var(--font-mono); font-size: 8px; letter-spacing: 0.1em;
+      color: rgba(0,0,0,0.45); margin-top: 1px;
+    }
+    .sticky-size-select {
+      font-family: var(--font-mono); font-size: 9px; text-transform: uppercase;
+      padding: 7px 8px; border: 1.5px solid rgba(0,0,0,0.18); border-radius: 6px;
+      background: transparent; cursor: pointer; flex-shrink: 0;
+      color: var(--black); -webkit-appearance: none; appearance: none;
+    }
+    .sticky-add-btn {
+      flex-shrink: 0; padding: 9px 16px;
+      background: var(--amber); color: var(--black);
+      font-family: var(--font-mono); font-size: 9px; font-weight: 800;
+      letter-spacing: 0.16em; text-transform: uppercase;
+      border: none; border-radius: 6px; cursor: pointer;
+      transition: background 0.18s; white-space: nowrap;
+    }
+    .sticky-add-btn:hover { background: var(--navy); color: var(--white); }
+
+
+    /* ============================================================
+       PRODUCTS — BENTO GRID
+    ============================================================ */
+    #products {
+      background: var(--cream);
+      padding: 96px var(--pad) 80px;
+      position: relative;
+    }
+    .products-head {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    .products-head-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.38em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 12px;
+    }
+    .products-head-title {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: clamp(38px, 5.5vw, 68px);
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      line-height: 0.95;
+      color: var(--navy);
+    }
+    .products-bento {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-auto-rows: 290px;
+      gap: 14px;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    /* ── TILE BASE ── */
+    .bento-tile {
+      background: var(--tile-bg, #111);
+      border: 1.5px solid var(--tile-border, rgba(255,255,255,0.08));
+      border-radius: 18px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.38s cubic-bezier(0.34, 1.35, 0.64, 1),
+                  box-shadow 0.38s ease;
+    }
+    .bento-tile:hover {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: 0 28px 70px rgba(0,0,0,0.32),
+                  0 0 44px var(--tile-glow, rgba(200,137,26,0.25));
+    }
+
+    /* ── TILE SLOTS ── */
+    .bento-tile-1 { grid-column: span 2; grid-row: span 2; }
+    .bento-tile-2 { grid-column: span 1; grid-row: span 2; }
+    .bento-tile-6 { grid-column: span 2; }
+    .bento-tile-cta { background: var(--navy); border-color: rgba(255,255,255,0.1); }
+
+    /* ── CAN BACKGROUND ── */
+    .bento-bg-can {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+      padding-right: 18px;
+      padding-bottom: 0;
+      pointer-events: none;
+    }
+    .bento-tile-1 .bento-bg-can {
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 20px;
+    }
+    .bento-tile-2 .bento-bg-can {
+      align-items: center;
+      justify-content: center;
+      padding-right: 0;
+    }
+    .bento-can-img {
+      height: 72%;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 16px 40px rgba(0,0,0,0.6));
+      transition: transform 0.42s cubic-bezier(0.34, 1.35, 0.64, 1);
+    }
+    .bento-tile-1 .bento-can-img { height: 78%; }
+    .bento-tile-2 .bento-can-img { height: 80%; }
+    .bento-tile:hover .bento-can-img {
+      transform: translateY(-10px) scale(1.06) rotate(1.5deg);
+    }
+
+    /* ── TILE TEXT ── */
+    .bento-tile-content {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 22px 24px;
+      background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.2) 60%, transparent 100%);
+    }
+    .bento-tile-1 .bento-tile-content {
+      padding: 30px 30px;
+    }
+    .bento-tile-2 .bento-tile-content {
+      padding: 22px 20px;
+    }
+    .bento-tile-tag {
+      font-family: var(--font-mono);
+      font-size: 7.5px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.42);
+      margin-bottom: 5px;
+    }
+    .bento-tile-name {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: clamp(16px, 2vw, 22px);
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.95);
+      line-height: 1;
+      margin-bottom: 5px;
+    }
+    .bento-tile-1 .bento-tile-name { font-size: clamp(28px, 3.5vw, 44px); margin-bottom: 8px; }
+    .bento-tile-2 .bento-tile-name { font-size: clamp(18px, 2.2vw, 26px); }
+    .bento-tile-abv {
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+      letter-spacing: 0.2em;
+      color: var(--tile-border, rgba(255,255,255,0.55));
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .bento-tile-explore {
+      font-family: var(--font-mono);
+      font-size: 8px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+      transition: color 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .bento-tile-explore::after {
+      content: '→';
+      transition: transform 0.2s;
+    }
+    .bento-tile:hover .bento-tile-explore {
+      color: var(--tile-border, rgba(255,255,255,0.9));
+    }
+    .bento-tile:hover .bento-tile-explore::after {
+      transform: translateX(4px);
+    }
+
+    /* ── CTA TILE ── */
+    .bento-cta-content {
+      position: absolute;
+      inset: 0;
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      background: none;
+    }
+    .bento-cta-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 8px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.32);
+      margin-bottom: 12px;
+    }
+    .bento-cta-heading {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: clamp(20px, 2.4vw, 30px);
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      line-height: 1.05;
+      color: var(--cream);
+      margin-bottom: 24px;
+    }
+    .bento-cta-heading em { color: var(--amber); font-style: italic; }
+    .bento-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--navy);
+      background: var(--amber);
+      padding: 11px 20px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+      width: fit-content;
+    }
+    .bento-cta-btn:hover {
+      background: var(--cream);
+      transform: translateX(3px);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .products-bento {
+        grid-template-columns: repeat(3, 1fr);
+        grid-auto-rows: 270px;
+      }
+      .bento-tile-1 { grid-column: span 2; grid-row: span 2; }
+      .bento-tile-6 { grid-column: span 1; }
+      .bento-tile-cta { grid-column: span 1; }
+    }
+    @media (max-width: 700px) {
+      .products-bento {
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: 220px;
+      }
+      .bento-tile-1 { grid-column: span 2; grid-row: span 1; }
+      .bento-tile-2 { grid-row: span 1; }
+      .bento-tile-6 { grid-column: span 2; }
+      .bento-tile-cta { grid-column: span 2; }
+    }
+    @media (max-width: 440px) {
+      .products-bento {
+        grid-template-columns: 1fr 1fr;
+        grid-auto-rows: 190px;
+      }
+      .bento-tile-1 { grid-column: span 2; }
+      .bento-tile-6 { grid-column: span 2; }
+      .bento-tile-cta { grid-column: span 2; }
+    }
+
+    /* ============================================================
+       HERO BRAND OVERLAY
+    ============================================================ */
+    .hero-center {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 3;
+      text-align: center;
+      pointer-events: none;
+      user-select: none;
+      width: 100%;
+      padding: 0 var(--pad);
+    }
+
+    .hero-brand {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: clamp(44px, 14vw, 180px);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--white);
+      line-height: 1;
+      text-shadow: 0 4px 60px rgba(0,0,0,0.55);
+      opacity: 0;
+      transition: opacity 0.9s ease 0.1s;
+    }
+
+    body.loaded .hero-brand { opacity: 1; }
+
+    .hero-brand-sub {
+      font-family: var(--font-mono);
+      font-size: clamp(9px, 2.4vw, 13px);
+      letter-spacing: 0.38em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.55);
+      margin-top: 14px;
+      opacity: 0;
+      transition: opacity 0.9s ease 0.35s;
+    }
+
+    body.loaded .hero-brand-sub { opacity: 1; }
+
+    /* ============================================================
+       MOBILE-FIRST ENHANCEMENTS
+    ============================================================ */
+
+    /* — HERO — */
+    @media (max-width: 768px) {
+      #hero { padding-bottom: 32px; }
+    }
+
+    /* — BEERS / CAROUSEL — */
+    @media (max-width: 768px) {
+      #beers { padding: 60px 0 48px; }
+      .beers-head { margin-bottom: 24px; }
+      /* Arrows: enforce 44px minimum touch target */
+      .beers-arrow { width: 44px; height: 44px; font-size: 15px; }
+      .beers-nav { gap: 10px; margin-top: 16px; }
+      .beers-active-info { margin-top: 14px; }
+      .beers-active-name { font-size: clamp(22px, 6vw, 38px); }
+      .beers-shop-cta { margin-top: 10px; padding: 10px 22px; }
+      /* Disable hover-based dimming on touch (no hover on mobile) */
+      @media (hover: none) {
+        .beers-track:hover .beer-card-wrap { opacity: 1; }
+      }
+    }
+
+    /* Beer card touch active feedback */
+    .beer-card-wrap:active .beer-card {
+      transform: rotateX(0deg) rotateY(0deg) scale(0.95);
+    }
+
+    /* — MODAL — */
+    /* Prevent overflow on narrow phones */
+    /* Fix 3: no overshoot scale on mobile — keeps modal perfectly centred */
+    @media (max-width: 768px) {
+      #beer-modal {
+        padding: 0 16px;            /* prevent edge bleed */
+        box-sizing: border-box;
+      }
+      #beer-modal.open .modal-card-scaler {
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    @media (max-width: 400px) {
+      .modal-beer-card {
+        width: min(280px, 88vw);
+        height: auto;
+        min-height: 400px;
+      }
+      .modal-card-illustration { height: 170px; }
+      #beer-modal.open .modal-card-scaler {
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    /* — ABOUT — responsive handled in main about block */
+
+    /* — VENUE — */
+    @media (max-width: 768px) {
+      #venue { padding: 64px var(--pad); gap: 36px; }
+    }
+    @media (max-width: 480px) {
+      #venue { padding: 52px var(--pad); }
+    }
+
+    /* — MENU — */
+    @media (max-width: 480px) {
+      #menu { padding: 52px var(--pad); }
+      .menu-card { box-shadow: 4px 4px 0 var(--black); }
+    }
+
+    /* — PRODUCTS — */
+    @media (max-width: 768px) {
+      #products { padding: 64px var(--pad) 52px; }
+      .products-head { margin-bottom: 36px; }
+    }
+    @media (max-width: 480px) {
+      #products { padding: 52px var(--pad) 40px; }
+    }
+
+    /* — BREW BUILDER — */
+    @media (max-width: 768px) {
+      /* Let content drive height on mobile */
+      #philter-brewbuilder-root { min-height: 0; }
+      #brew-builder { padding: 0; }
+    }
+
+    /* — CTA — */
+    @media (max-width: 768px) {
+      #cta { padding: 80px var(--pad); }
+      .cta-ghost { display: none; } /* ghost text too large on mobile */
+      .cta-heading { margin-bottom: 36px; }
+    }
+    @media (max-width: 480px) {
+      #cta { padding: 64px var(--pad); }
+      .cta-button { width: 100%; max-width: 320px; padding: 18px 24px; box-sizing: border-box; }
+    }
+
+    /* — FOOTER — */
+    @media (max-width: 768px) {
+      footer { padding: 52px var(--pad) 36px; }
+      .footer-grid { gap: 28px; padding-bottom: 32px; }
+    }
+
+    /* — GLOBAL TOUCH IMPROVEMENTS — */
+    /* Expand dot touch targets without changing visual size */
+    .beers-dot {
+      position: relative;
+    }
+    .beers-dot::after {
+      content: '';
+      position: absolute;
+      inset: -10px;
+    }
+
+    /* Smooth scrolling momentum on all scroll containers */
+    #beers-scroller { -webkit-overflow-scrolling: touch; }
+
+    /* Remove tap highlight flash on interactive elements */
+    .beer-card-wrap,
+    .beers-arrow,
+    .beers-dot,
+    .bento-tile,
+    .cta-button,
+    .menu-cta,
+    .beers-shop-cta {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Active states for mobile tap feedback */
+    .beers-arrow:active {
+      transform: scale(0.9);
+      background: var(--amber);
+      border-color: var(--amber);
+      color: var(--black);
+    }
+
+    .cta-button:active,
+    .menu-cta:active {
+      opacity: 0.8;
+    }
+
+    .bento-tile:active {
+      transform: scale(0.97);
+    }
+
+    /* ============================================================
+       BREW LAB BOOT OVERLAY
+    ============================================================ */
+    #brew-boot {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: var(--black);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.7s ease;
+      overflow: hidden;
+    }
+    #brew-boot.done {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Animated grid lines — HUD feel */
+    #brew-boot::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,212,255,0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,212,255,0.045) 1px, transparent 1px);
+      background-size: 48px 48px;
+      animation: bootGridDrift 18s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes bootGridDrift {
+      from { background-position: 0 0; }
+      to   { background-position: 48px 48px; }
+    }
+
+    /* Status line top-right */
+    #brew-status {
+      position: absolute;
+      top: 22px;
+      right: 56px;
+      font-family: 'Syne Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      color: rgba(0,212,255,0.55);
+      text-transform: uppercase;
+      animation: brewBlink 1.1s step-start infinite;
+    }
+    @keyframes brewBlink {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0; }
+    }
+
+    /* Version tag bottom-left */
+    #brew-version {
+      position: absolute;
+      bottom: 22px;
+      left: 56px;
+      font-family: 'Syne Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      color: rgba(242,236,216,0.2);
+      text-transform: uppercase;
+    }
+
+    /* Inner panel */
+    #brew-inner {
+      width: min(500px, 90vw);
+      display: flex;
+      flex-direction: column;
+      gap: clamp(1.4rem, 3vw, 2rem);
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Logo block */
+    .brew-logo-block {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .brew-logo-icon {
+      width: 38px;
+      height: 38px;
+      border: 1.5px solid rgba(0,212,255,0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      position: relative;
+    }
+    .brew-logo-icon::after {
+      content: '';
+      position: absolute;
+      inset: 3px;
+      border: 1px solid rgba(0,212,255,0.25);
+    }
+    .brew-logo-icon svg {
+      width: 18px;
+      height: 18px;
+      fill: #00D4FF;
+      opacity: 0.9;
+    }
+    .brew-logo-text {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(1.15rem, 3.5vw, 1.45rem);
+      letter-spacing: 0.18em;
+      color: var(--cream);
+      text-transform: uppercase;
+      line-height: 1;
+    }
+    .brew-logo-sub {
+      font-family: 'Syne Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.22em;
+      color: rgba(0,212,255,0.65);
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    /* Divider */
+    .brew-divider {
+      height: 1px;
+      background: linear-gradient(to right, rgba(0,212,255,0.4), transparent);
+    }
+
+    /* Terminal */
+    #brew-terminal {
+      font-family: 'Syne Mono', monospace;
+      font-size: clamp(0.6rem, 1.8vw, 0.69rem);
+      letter-spacing: 0.09em;
+      line-height: 2.1;
+      min-height: 8.5rem;
+    }
+    .brew-line {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      opacity: 0;
+      transform: translateX(-8px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      color: rgba(242,236,216,0.55);
+      text-transform: uppercase;
+    }
+    .brew-line.vis {
+      opacity: 1;
+      transform: none;
+    }
+    .brew-line.ok {
+      color: #00D4FF;
+      letter-spacing: 0.13em;
+    }
+    .brew-line::before {
+      content: '›';
+      color: #00D4FF;
+      flex-shrink: 0;
+      opacity: 0.75;
+    }
+
+    /* Progress track */
+    .brew-progress-track {
+      height: 1px;
+      background: rgba(0,212,255,0.1);
+      position: relative;
+      overflow: visible;
+    }
+    #brew-bar {
+      height: 1px;
+      width: 0%;
+      background: #00D4FF;
+      box-shadow: 0 0 12px rgba(0,212,255,0.7), 0 0 4px rgba(0,212,255,0.9);
+      transition: width 0.28s linear;
+      position: relative;
+    }
+    #brew-bar::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: -2px;
+      width: 3px;
+      height: 5px;
+      background: #00D4FF;
+      border-radius: 1px;
+    }
+    /* Percentage readout */
+    #brew-pct {
+      font-family: 'Syne Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      color: rgba(0,212,255,0.5);
+      text-align: right;
+      margin-top: 6px;
+    }
+
+    @media (max-width: 480px) {
+      #brew-status { right: 38px; top: 16px; }
+      #brew-version { left: 38px; bottom: 16px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============================================================
+       BREW LAB BOOT OVERLAY
+  ============================================================ -->
+  <div id="brew-boot" aria-hidden="true">
+    <span id="brew-status">INITIALISING</span>
+    <span id="brew-version">PHILTER LAB OS · v2.4.1 · MKV</span>
+
+    <div id="brew-inner">
+      <div class="brew-logo-block">
+        <div class="brew-logo-icon">
+          <!-- hop icon -->
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2C9 2 6.5 4 6 7c-1.5 0.5-3 2-3 4 0 2.5 2 4.5 4.5 4.5 0.5 0 1-0.1 1.5-0.2C9.5 17 10.7 18 12 18s2.5-1 3-2.7c0.5 0.1 1 0.2 1.5 0.2C19 15.5 21 13.5 21 11c0-2-1.5-3.5-3-4C17.5 4 15 2 12 2zm0 2c1.5 0 3 1 3.5 2.5l0.3 1 1-.2c1 0 2 1 2 2.2 0 1.5-1.2 2.5-2.5 2.5-0.4 0-0.8-0.1-1.2-0.3l-0.8-0.4-0.5 0.8C13.5 13.1 12.8 14 12 14s-1.5-0.9-1.8-1.9l-0.5-0.8-0.8 0.4c-0.4 0.2-0.8 0.3-1.2 0.3C6.2 12 5 11 5 9.5c0-1.2 1-2.2 2-2.2l1 .2 0.3-1C8.8 5 10.5 4 12 4z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brew-logo-text">Philter</div>
+          <div class="brew-logo-sub">Marrickville Brewery Lab — Est. 2016</div>
+        </div>
+      </div>
+
+      <div class="brew-divider"></div>
+      <div id="brew-terminal"></div>
+      <div class="brew-divider"></div>
+
+      <div>
+        <div class="brew-progress-track">
+          <div id="brew-bar"></div>
+        </div>
+        <div id="brew-pct">0%</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Film grain overlay -->
+  <div id="grain" aria-hidden="true"></div>
+
+  <!-- ============================================================
+       NAVIGATION
+  ============================================================ -->
+  <nav id="nav">
+    <a href="#hero" class="nav-logo">PHILTER</a>
+
+    <ul class="nav-links">
+      <li><a href="#beers">Beers</a></li>
+      <li><a href="#products">The Range</a></li>
+      <li><a href="#brew-builder">Brew</a></li>
+      <li><a href="#venue">The Bar</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+
+    <button class="nav-cart" id="nav-cart-btn" aria-label="Open cart" onclick="openCart()">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+      </svg>
+      <span class="nav-cart-badge" id="nav-cart-badge" style="display:none">0</span>
+    </button>
+
+    <div class="nav-mobile-icons">
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Open menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile overlay menu -->
+  <div class="nav-mobile-overlay" id="nav-mobile-overlay">
+    <a href="#beers"         class="nav-mobile-link">Beers</a>
+    <a href="#products"      class="nav-mobile-link">The Range</a>
+    <a href="#brew-builder"  class="nav-mobile-link">Brew Builder</a>
+    <a href="#venue"         class="nav-mobile-link">The Bar</a>
+    <a href="#menu"          class="nav-mobile-link">Menu</a>
+    <a href="#about"         class="nav-mobile-link">About</a>
+    <a href="#cta" class="nav-overlay-cta">Book a Table →</a>
+  </div>
+
+  <!-- ============================================================
+       HERO
+  ============================================================ -->
+  <section id="hero">
+    <!-- Fullscreen video background -->
+    <video class="hero-video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+      <source src="PhilterHero.mp4" type="video/mp4">
+    </video>
+    <!-- Mobile hero image — shown instead of video on small screens -->
+    <picture class="hero-image-mobile" aria-hidden="true">
+      <source srcset="hero-mobile.webp" type="image/webp">
+      <img src="hero-mobile.jpg" alt="">
+    </picture>
+    <div class="hero-video-overlay" aria-hidden="true"></div>
+
+    <div class="hero-footer">
+      <div class="hero-info">
+        Craft Beer &amp; Fine Food<br>
+        19 Sydenham Rd, Marrickville
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       MARQUEE TICKER
+  ============================================================ -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span class="ticker-item">Craft Beer</span>        <span class="ticker-item ticker-dot">●</span>
+      <span class="ticker-item">Marrickville</span>      <span class="ticker-item ticker-dot">●</span>
+      <span class="ticker-item">Fine Food</span>         <span class="ticker-item ticker-dot">●</span>
+      <span class="ticker-item">Good Times</span>        <span class="ticker-item ticker-dot">●</span>
+      <span class="ticker-item">Public Bar</span>        <span class="ticker-item ticker-dot">●</span>
+      <span class="ticker-item">Award Winning</span>     <span class="ticker-item ticker-dot">●</span>
+      <span class="ticker-item">Sydney's Finest</span>   <span class="ticker-item ticker-dot">●</span>
+      <span class="ticker-item">Inner West</span>        <span class="ticker-item ticker-dot">●</span>
+      <!-- Duplicate for seamless loop -->
+      <span class="ticker-item">Craft Beer</span>        <span class="ticker-item ticker-dot">●</span>
+      <span class="ticker-item">Marrickville</span>      <span class="ticker-item ticker-dot">●</span>
+      <span class="ticker-item">Fine Food</span>         <span class="ticker-item ticker-dot">●</span>
+      <span class="ticker-item">Good Times</span>        <span class="ticker-item ticker-dot">●</span>
+      <span class="ticker-item">Public Bar</span>        <span class="ticker-item ticker-dot">●</span>
+      <span class="ticker-item">Award Winning</span>     <span class="ticker-item ticker-dot">●</span>
+      <span class="ticker-item">Sydney's Finest</span>   <span class="ticker-item ticker-dot">●</span>
+      <span class="ticker-item">Inner West</span>        <span class="ticker-item ticker-dot">●</span>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       BEERS — CARD SHUFFLE SHOWCASE
+  ============================================================ -->
+  <section id="beers">
+
+    <div class="beers-head">
+      <div class="beers-head-eyebrow">Philter Brewing Co.</div>
+      <div class="beers-head-title">The Range</div>
+    </div>
+
+    <!-- Scroll-snap card track — cards injected by JS -->
+    <div id="beers-scroller">
+      <div class="beers-track" id="beers-track"></div>
+    </div>
+
+    <!-- Nav: arrows + dots -->
+    <div class="beers-nav">
+      <button class="beers-arrow" id="btn-prev" aria-label="Previous beer">←</button>
+      <div class="beers-dots" id="beers-dots"></div>
+      <button class="beers-arrow" id="btn-next" aria-label="Next beer">→</button>
+    </div>
+
+    <!-- Active beer info -->
+    <div class="beers-active-info" id="beers-active-info">
+      <div class="beers-active-name" id="beers-name-text">Haze</div>
+      <div class="beers-active-sub"  id="beers-sub-text">Tropical Hazy Lager · 4.0% ABV</div>
+      <a href="#" class="beers-shop-cta">Shop Now →</a>
+    </div>
+
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ============================================================
+       ABOUT  (moved below Beers)
+  ============================================================ -->
+  <section id="about">
+
+    <!-- Hero row: heading + terminal badge -->
+    <div class="about-hero">
+      <div class="about-hero-left">
+        <div class="about-eyebrow reveal">Inner West's Own</div>
+        <h2 class="about-heading reveal-2">
+          Born<br>
+          <em>Marrickville.</em><br>
+          Brewed<br>
+          Different.
+        </h2>
+      </div>
+      <div class="about-terminal-badge reveal">
+        <div class="about-terminal-line">sys.origin <span>Marrickville, NSW</span></div>
+        <div class="about-terminal-line">sys.since <span>2018</span></div>
+        <div class="about-terminal-line">sys.status <span style="color:#3a8c24">● online</span></div>
+        <div class="about-terminal-line">awards.count <span>5</span></div>
+        <div class="about-terminal-line">beers.core <span>12+</span></div>
+      </div>
+    </div>
+
+    <!-- Bottom row: body copy + stats -->
+    <div class="about-bottom">
+
+      <!-- Left: copy -->
+      <div class="about-copy">
+        <p class="about-body reveal-3">
+          Philter isn't just a brewery — it's a movement. We set up camp in the heart of
+          Marrickville to brew beers that push craft forward. Fresh, characterful, unapologetic.
+          Come thirsty.
+        </p>
+        <a href="#beers" class="about-cta reveal-3">Explore the beers</a>
+      </div>
+
+      <!-- Right: stats grid -->
+      <div class="about-stats reveal">
+        <div class="stat">
+          <div class="stat-label">Established</div>
+          <div class="stat-number">2018</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Core Beers</div>
+          <div class="stat-number">12<em>+</em></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Award Wins</div>
+          <div class="stat-number">5<em>★</em></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Inner West</div>
+          <div class="stat-number">100<em>%</em></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ============================================================
+       PRODUCTS — BENTO GRID
+  ============================================================ -->
+  <section id="products">
+    <div class="products-head reveal">
+      <div class="products-head-eyebrow">Philter Brewing Co.</div>
+      <div class="products-head-title">Explore<br>The Range</div>
+    </div>
+    <div class="products-bento" id="products-bento"></div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ============================================================
+       BREW BUILDER — 3D Interactive 
+  ============================================================ -->
+  <section id="brew-builder" style="background:#06060F;">
+    <div id="philter-brewbuilder-root" style="min-height:80vh;"></div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ============================================================
+       VENUE
+  ============================================================ -->
+  <section id="venue">
+    <div class="venue-scanlines" aria-hidden="true"></div>
+
+    <div>
+      <div class="section-label">The Bar</div>
+      <h2 class="venue-heading reveal">
+        The<br>
+        <em>Public</em><br>
+        Bar.
+      </h2>
+    </div>
+
+    <div class="venue-details">
+      <div class="venue-detail-row reveal">
+        <div class="venue-detail-label">Location</div>
+        <div class="venue-detail-value">
+          19 Sydenham Rd<br>
+          Marrickville NSW 2204
+        </div>
+      </div>
+      <div class="venue-detail-row reveal-2">
+        <div class="venue-detail-label">Hours</div>
+        <div class="venue-detail-value">
+          Mon–Thu &nbsp;12pm – 10pm<br>
+          Fri–Sat &nbsp;&nbsp;12pm – 12am<br>
+          Sunday &nbsp;&nbsp;&nbsp;12pm – 8pm
+        </div>
+      </div>
+      <div class="venue-detail-row reveal-3">
+        <div class="venue-detail-label">Bookings</div>
+        <div class="venue-detail-value">
+          Groups &amp; events welcome.<br>
+          <a href="#cta">Reserve a table →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       MENU
+  ============================================================ -->
+  <section id="menu">
+    <div class="menu-card reveal">
+      <div class="menu-card-title">Menu.</div>
+
+      <div class="menu-section-label">Small Plates</div>
+      <ul class="menu-items">
+        <li class="menu-item">
+          <div>
+            <div class="menu-item-name">Loaded Fries</div>
+            <div class="menu-item-desc">Bacon, cheese, jalapeños</div>
+          </div>
+          <div class="menu-item-price">$14</div>
+        </li>
+        <li class="menu-item">
+          <div>
+            <div class="menu-item-name">Charcuterie Board</div>
+            <div class="menu-item-desc">Cured meats, pickles, bread</div>
+          </div>
+          <div class="menu-item-price">$32</div>
+        </li>
+      </ul>
+
+      <div class="menu-section-label">Mains</div>
+      <ul class="menu-items">
+        <li class="menu-item">
+          <div>
+            <div class="menu-item-name">Fish &amp; Chips</div>
+            <div class="menu-item-desc">Beer-battered, house tartare</div>
+          </div>
+          <div class="menu-item-price">$22</div>
+        </li>
+        <li class="menu-item">
+          <div>
+            <div class="menu-item-name">Philter Burger</div>
+            <div class="menu-item-desc">Double smash, house sauce</div>
+          </div>
+          <div class="menu-item-price">$24</div>
+        </li>
+        <li class="menu-item">
+          <div>
+            <div class="menu-item-name">Margherita Pizza</div>
+            <div class="menu-item-desc">San Marzano, fior di latte</div>
+          </div>
+          <div class="menu-item-price">$26</div>
+        </li>
+      </ul>
+
+      <div class="menu-card-footer">
+        <div class="menu-card-brand">PHILTER</div>
+        <div class="menu-card-sub">Public Bar</div>
+        <div class="menu-card-handle">@philtermarrickville</div>
+      </div>
+    </div>
+
+    <div class="menu-copy">
+      <div class="section-label reveal">Fine Food</div>
+      <h2 class="reveal-2">Good Food.<br><em>Great Beer.</em></h2>
+      <p class="reveal-3">
+        Our kitchen draws on the best of the Inner West — seasonal, local, honest.
+        Every dish designed to complement what's on tap.
+      </p>
+      <a href="#" class="menu-cta reveal">View Full Menu</a>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ============================================================
+       BOOKING CTA
+  ============================================================ -->
+  <section id="cta">
+    <div class="cta-ghost" aria-hidden="true">BOOK</div>
+    <div class="cta-label reveal">Reserve Your Spot</div>
+    <h2 class="cta-heading reveal-2">
+      Come<br>
+      <em>Drink</em><br>
+      With Us.
+    </h2>
+    <a href="mailto:hello@philterbrewing.com.au" class="cta-button reveal-3">Book Now</a>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-name">PHILTER</div>
+        <p class="footer-tagline">
+          Craft beer brewed with character in the heart of Marrickville, Sydney.
+          Come thirsty.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#beers">Our Beers</a></li>
+          <li><a href="#venue">The Bar</a></li>
+          <li><a href="#menu">Food Menu</a></li>
+          <li><a href="#about">About</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Visit</h4>
+        <ul>
+          <li><a href="#">19 Sydenham Rd</a></li>
+          <li><a href="#">Marrickville NSW 2204</a></li>
+          <li><a href="#">Get Directions</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Follow</h4>
+        <ul>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Facebook</a></li>
+          <li><a href="#">Untappd</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 Philter Brewing Co. — Marrickville, Sydney</p>
+      <p>Drink Responsibly. 18+</p>
+    </div>
+  </footer>
+
+  <!-- Brew Builder React app -->
+  <script src="philter-brewbuilder/dist/brew-builder.js"></script>
+
+  <!-- ── PRODUCT MODAL ── -->
+  <div id="beer-modal" role="dialog" aria-modal="true" aria-labelledby="product-modal-name">
+    <div class="product-sheet">
+
+      <!-- LEFT: Pokémon-style beer card -->
+      <div class="product-card-panel" id="product-card-panel">
+        <button class="product-close" id="modal-close-btn" aria-label="Close">✕</button>
+        <!-- Card is built by JS into this container -->
+        <div id="product-pokemon-card-wrap"></div>
+      </div>
+
+      <!-- RIGHT: Details + purchase -->
+      <div class="product-details" id="product-details-scroll">
+        <div class="product-eyebrow" id="product-style-lbl"></div>
+        <div class="product-name" id="product-modal-name"></div>
+        <div class="product-rating">
+          <span class="product-stars">★★★★★</span>
+          <span class="product-rating-score" id="product-rating-score">4.4</span>
+          <span class="product-rating-source">via Untappd</span>
+        </div>
+        <div class="product-award" id="product-award">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <span id="product-award-text"></span>
+        </div>
+        <div class="product-stat-row">
+          <div class="product-stat">
+            <span class="product-stat-val" id="product-abv-val"></span>
+            <span class="product-stat-lbl">ABV</span>
+          </div>
+          <div class="product-stat">
+            <span class="product-stat-val" id="product-vol-val">375mL</span>
+            <span class="product-stat-lbl">Can</span>
+          </div>
+          <div class="product-stat">
+            <span class="product-stat-val" id="product-style-val"></span>
+            <span class="product-stat-lbl">Style</span>
+          </div>
+        </div>
+        <div class="product-flavour-label">Flavour profile</div>
+        <div class="product-flavour-chips" id="product-flavour-chips"></div>
+        <div class="product-flavour-label">Hops</div>
+        <div class="product-hops" id="product-hops"></div>
+        <p class="product-desc" id="product-desc"></p>
+        <div class="product-pairing">
+          <span class="product-pairing-label">Pairs&nbsp;with</span>
+          <span class="product-pairing-text" id="product-pairing"></span>
+        </div>
+        <div class="product-purchase-desktop">
+          <div class="product-size-row">
+            <button class="product-size-btn selected" data-price="23">
+              <span class="product-size-name">4-PK</span>
+              <span class="product-size-price">$23.00</span>
+            </button>
+            <button class="product-size-btn" data-price="67">
+              <span class="product-size-name">16-PK</span>
+              <span class="product-size-price">$67.00</span>
+            </button>
+          </div>
+          <a href="https://philterbrewing.com/buy-beer" class="product-add-btn" id="product-add-btn">Add to Cart — $23.00</a>
+          <div class="product-free-shipping">Free shipping over <strong>$100</strong> · 2 × 16-PK = free delivery</div>
+        </div>
+      </div>
+
+      <!-- MOBILE: Sticky bar (position:sticky inside flex column) -->
+      <div class="product-sticky-bar">
+        <div class="sticky-bar-inner">
+          <div class="sticky-bar-info">
+            <div class="sticky-bar-name" id="sticky-name"></div>
+            <div class="sticky-bar-price">From $23.00 · Free shipping over $100</div>
+          </div>
+          <select class="sticky-size-select" id="sticky-size">
+            <option value="23">4-PK – $23</option>
+            <option value="67">16-PK – $67</option>
+          </select>
+          <button class="sticky-add-btn" onclick="window.open('https://philterbrewing.com/buy-beer','_blank')">Add to Cart</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============================================================
+       JAVASCRIPT
+  ============================================================ -->
+  <script>
+    /* ── MOBILE NAV ──────────────────────────────────────────────── */
+    const hamburger = document.getElementById('nav-hamburger');
+    const mobileOverlay = document.getElementById('nav-mobile-overlay');
+
+    function toggleMobileMenu(open) {
+      hamburger.classList.toggle('open', open);
+      mobileOverlay.classList.toggle('open', open);
+      document.body.style.overflow = open ? 'hidden' : '';
+      hamburger.setAttribute('aria-expanded', String(open));
+    }
+
+    hamburger.addEventListener('click', () => {
+      toggleMobileMenu(!hamburger.classList.contains('open'));
+    });
+
+    document.querySelectorAll('.nav-mobile-link').forEach(link => {
+      link.addEventListener('click', () => toggleMobileMenu(false));
+    });
+
+
+    /* ── STICKY NAV ─────────────────────────────────────────────── */
+    const nav = document.getElementById('nav');
+
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    }, { passive: true });
+
+
+    /* ── HERO ENTRANCE ──────────────────────────────────────────── */
+    document.body.classList.add('will-animate');
+    requestAnimationFrame(() => {
+      setTimeout(() => {
+        document.body.classList.remove('will-animate');
+        document.body.classList.add('loaded');
+      }, 80);
+    });
+
+
+
+
+    /* ── SCROLL REVEAL ──────────────────────────────────────────── */
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+    document.querySelectorAll('.reveal, .reveal-2, .reveal-3')
+      .forEach(el => revealObserver.observe(el));
+
+    /* ── ACTIVE NAV SECTION INDICATOR ──────────────────────────── */
+    const _navLinks = document.querySelectorAll('.nav-links a');
+    const _sectionObs = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          _navLinks.forEach(a => a.classList.remove('nav-active'));
+          const active = document.querySelector('.nav-links a[href="#' + entry.target.id + '"]');
+          if (active) active.classList.add('nav-active');
+        }
+      });
+    }, { threshold: 0.25, rootMargin: '-80px 0px -40% 0px' });
+    ['beers','products','brew-builder','venue','menu','about'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) _sectionObs.observe(el);
+    });
+
+
+    /* ── BEER POKÉMON CARD CAROUSEL ─────────────────────────────── */
+
+    const BEERS = [
+      {
+        name: 'Haze', style: 'Tropical Hazy Lager', abv: '4.0', vol: '375mL', award: 'Gold – AIBAs 2023', flavours: ['Mango','Pineapple','Tropical'], hops: ['Riwaka','Mosaic'], pairing: 'Thai takeaway, fish tacos, summer arvo',
+        image: 'hazecan-removebg-preview.png',
+        desc: 'Sun-drenched haze. Brewed for maximum tropical juice and zero regrets.',
+        border: '#3a8c24', illBg: 'rgba(205,240,195,0.95)', glow: 'rgba(58,140,36,0.5)', sectionBg: '#1c3d10',
+        stats: [{ l: 'Bitterness', v: 18 }, { l: 'Hoppiness', v: 58 }, { l: 'Body', v: 35 }],
+        weakness: 'Citrus', resist: '—', retreat: '1',
+      },
+      {
+        name: 'Hazy Pale', style: 'New England Pale Ale', abv: '5.3', vol: '375mL', award: 'Champion – AIBAs 2024', flavours: ['Peach','Passionfruit','Stone Fruit'], hops: ['Galaxy','Citra','Mosaic'], pairing: 'Soft cheese, grilled chicken, sushi',
+        image: 'hazypalecan-removebg-preview.png',
+        desc: 'Soft, pillowy, aromatic. Hop-forward without the bite. Inner West gold.',
+        border: '#c8891a', illBg: 'rgba(255,238,185,0.95)', glow: 'rgba(200,137,26,0.55)', sectionBg: '#2e1c05',
+        stats: [{ l: 'Bitterness', v: 35 }, { l: 'Hoppiness', v: 84 }, { l: 'Body', v: 50 }],
+        weakness: 'Summer', resist: '—', retreat: '1',
+      },
+      {
+        name: 'Double Red', style: 'American Red Ale', abv: '6.8', vol: '375mL', award: 'Silver – GABS 2023', flavours: ['Caramel','Toffee','Pine'], hops: ['Centennial','Chinook'], pairing: 'Beef burger, BBQ ribs, aged cheddar',
+        image: 'redcan-removebg-preview.png',
+        desc: 'Bold caramel malt backbone. West-coast kick. Not here to apologise.',
+        border: '#b51c1c', illBg: 'rgba(255,210,205,0.95)', glow: 'rgba(181,28,28,0.55)', sectionBg: '#2a0808',
+        stats: [{ l: 'Bitterness', v: 62 }, { l: 'Hoppiness', v: 46 }, { l: 'Body', v: 74 }],
+        weakness: 'Heat', resist: 'Cold', retreat: '2',
+      },
+      {
+        name: 'IIPA', style: 'Imperial India Pale Ale', abv: '8.5', vol: '375mL', award: 'Double Gold – GABS 2024', flavours: ['Citrus','Resin','Grapefruit'], hops: ['Simcoe','Columbus','Mosaic'], pairing: 'Spicy curry, blue cheese, pork belly',
+        image: 'iipacan-removebg-preview.png',
+        desc: 'Double dry-hopped. Absolutely electric. Handle with extreme pleasure.',
+        border: '#1e6b10', illBg: 'rgba(195,235,185,0.95)', glow: 'rgba(30,107,16,0.55)', sectionBg: '#102808',
+        stats: [{ l: 'Bitterness', v: 92 }, { l: 'Hoppiness', v: 97 }, { l: 'Body', v: 82 }],
+        weakness: '—', resist: '—', retreat: '3',
+      },
+      {
+        name: 'Pale Ale', style: 'Australian Pale Ale', abv: '4.8', vol: '375mL', award: 'Best Australian Pale – AIBAs 2024', flavours: ['Biscuit','Light Citrus','Floral'], hops: ['Galaxy','Topaz'], pairing: 'Fish & chips, pizza, arancini',
+        image: 'palealecan-removebg-preview.png',
+        desc: 'Clean, crisp, Australian to the core. Crafted for the long summer arvo.',
+        border: '#1a3a8c', illBg: 'rgba(190,215,255,0.95)', glow: 'rgba(26,58,140,0.55)', sectionBg: '#081429',
+        stats: [{ l: 'Bitterness', v: 38 }, { l: 'Hoppiness', v: 55 }, { l: 'Body', v: 42 }],
+        weakness: '—', resist: 'Thirst', retreat: '1',
+      },
+      {
+        name: 'South Pacific', style: 'Pacific Ale', abv: '4.5', vol: '375mL', award: 'Gold – AIBAs 2024', flavours: ['Peach','Lime','Passionfruit'], hops: ['Nectaron','Wai-iti','Galaxy'], pairing: 'Fish tacos, prawns, summer salads',
+        image: 'southpacificcan-removebg-preview.png',
+        desc: 'Bright, easy-drinking ocean vibes. Salt air, good company, cold glass.',
+        border: '#0e7a8a', illBg: 'rgba(185,238,248,0.95)', glow: 'rgba(14,122,138,0.55)', sectionBg: '#082028',
+        stats: [{ l: 'Bitterness', v: 22 }, { l: 'Hoppiness', v: 70 }, { l: 'Body', v: 38 }],
+        weakness: 'Winter', resist: '—', retreat: '1',
+      },
+    ];
+
+    const N      = BEERS.length;
+    const COPIES = 3;  /* 3×6 = 18 DOM cards for infinite illusion */
+    let activeIdx     = 0;
+    let isTeleporting = false;
+
+    const beersSection  = document.getElementById('beers');
+    const beersTrack    = document.getElementById('beers-track');
+    const beersScroller = document.getElementById('beers-scroller');
+    const beersDots     = document.getElementById('beers-dots');
+    const beersInfoEl   = document.getElementById('beers-active-info');
+    const beersNameText = document.getElementById('beers-name-text');
+    const beersSubText  = document.getElementById('beers-sub-text');
+
+    function buildCard(b, logicalIdx) {
+      const wrap = document.createElement('div');
+      wrap.className = 'beer-card-wrap';
+      wrap.dataset.logicalIdx = logicalIdx;
+
+      const card = document.createElement('div');
+      card.className = 'beer-card' + (logicalIdx === activeIdx ? ' is-active' : '');
+      card.style.setProperty('--card-border', b.border);
+      card.style.setProperty('--card-ill',    b.illBg);
+      card.style.setProperty('--card-glow',   b.glow);
+
+      card.innerHTML = `
+        <div class="card-header">
+          <div class="card-header-left">
+            <span class="card-basic-badge">CRAFT</span>
+            <span class="card-header-name">${b.name}</span>
+          </div>
+          <div class="card-hp">ABV<strong>${b.abv}%</strong></div>
+        </div>
+        <div class="card-illustration">
+          <img class="card-can" src="${b.image}" alt="${b.name}" draggable="false">
+        </div>
+        <div class="card-type-bar">
+          <span class="card-type-dot"></span>
+          <span class="card-style-lbl">${b.style}</span>
+        </div>
+        <div class="card-body">
+          <div class="card-move-row">
+            <span class="card-move-name">${b.name}</span>
+            <span class="card-move-dmg">${b.abv}</span>
+          </div>
+          <div class="card-move-desc">${b.desc}</div>
+          <div class="card-stats">
+            ${b.stats.map(s => `
+              <div class="card-stat-row">
+                <span class="card-stat-lbl">${s.l}</span>
+                <div class="card-stat-track"><div class="card-stat-fill" style="width:${s.v}%"></div></div>
+              </div>`).join('')}
+          </div>
+        </div>
+        <div class="card-footer">
+          <div class="card-weakness-row">
+            <div class="card-weakness-item"><strong>${b.weakness}</strong>weakness</div>
+            <div class="card-weakness-item"><strong>${b.resist}</strong>resist</div>
+            <div class="card-weakness-item"><strong>★${b.retreat}</strong>retreat</div>
+          </div>
+          <span class="card-num">${String(logicalIdx + 1).padStart(2,'0')}/06</span>
+        </div>`;
+
+      wrap.addEventListener('mousemove', e => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width;
+        const y = (e.clientY - r.top)  / r.height;
+        card.style.setProperty('--rx', ((y - 0.5) * -16) + 'deg');
+        card.style.setProperty('--ry', ((x - 0.5) *  16) + 'deg');
+        card.style.setProperty('--hx', (x * 100) + '%');
+        card.style.setProperty('--hy', (y * 100) + '%');
+      });
+
+      wrap.addEventListener('mouseleave', () => {
+        card.style.setProperty('--rx', '0deg');
+        card.style.setProperty('--ry', '0deg');
+        card.style.setProperty('--hx', '50%');
+        card.style.setProperty('--hy', '50%');
+      });
+
+      wrap.addEventListener('click', () => {
+        selectBeer(logicalIdx);
+        openBeerModal(logicalIdx);
+      });
+      wrap.appendChild(card);
+      return wrap;
+    }
+
+    function buildDots() {
+      beersDots.innerHTML = '';
+      BEERS.forEach((_, i) => {
+        const d = document.createElement('button');
+        d.className = 'beers-dot' + (i === activeIdx ? ' active' : '');
+        d.setAttribute('aria-label', 'View ' + BEERS[i].name);
+        d.addEventListener('click', () => selectBeer(i));
+        beersDots.appendChild(d);
+      });
+    }
+
+    function updateUI() {
+      const b = BEERS[activeIdx];
+      beersSection.style.backgroundColor = b.sectionBg;
+      /* Mark active on ALL copies of this beer */
+      beersTrack.querySelectorAll('.beer-card-wrap').forEach(wrap => {
+        const logIdx = parseInt(wrap.dataset.logicalIdx);
+        wrap.querySelector('.beer-card').classList.toggle('is-active', logIdx === activeIdx);
+      });
+      beersDots.querySelectorAll('.beers-dot').forEach((d, i) => {
+        d.classList.toggle('active', i === activeIdx);
+      });
+      beersInfoEl.classList.add('fade-out');
+      setTimeout(() => {
+        beersNameText.textContent = b.name;
+        beersSubText.textContent  = b.style + ' · ' + b.abv + '% ABV';
+        beersInfoEl.classList.remove('fade-out');
+      }, 220);
+    }
+
+    function scrollToDom(domIdx, instant) {
+      const wrap = beersTrack.children[domIdx];
+      if (!wrap) return;
+      const target = wrap.offsetLeft + wrap.offsetWidth / 2 - beersScroller.clientWidth / 2;
+      beersScroller.scrollTo({ left: target, behavior: instant ? 'instant' : 'smooth' });
+    }
+
+    /* Navigate with wrapping — always moves through the middle copy */
+    function selectBeer(logicalIdx) {
+      activeIdx = ((logicalIdx % N) + N) % N;
+      updateUI();
+      scrollToDom(N + activeIdx, false);
+    }
+
+    /* Build 3 copies × 6 beers */
+    for (let copy = 0; copy < COPIES; copy++) {
+      BEERS.forEach((b, i) => beersTrack.appendChild(buildCard(b, i)));
+    }
+    buildDots();
+    beersSection.style.backgroundColor = BEERS[0].sectionBg;
+
+    /* Init: land on middle copy, beer 0, no animation */
+    isTeleporting = true;
+    requestAnimationFrame(() => {
+      scrollToDom(N, true);
+      setTimeout(() => { isTeleporting = false; }, 200);
+    });
+
+    /* Scroll sync + infinite teleport back to middle copy */
+    let scrollDebounce;
+    beersScroller.addEventListener('scroll', () => {
+      if (isTeleporting) return;
+      clearTimeout(scrollDebounce);
+      scrollDebounce = setTimeout(() => {
+        const cx = beersScroller.scrollLeft + beersScroller.clientWidth / 2;
+        let closest = 0, minD = Infinity;
+        Array.from(beersTrack.children).forEach((wrap, i) => {
+          const d = Math.abs(wrap.offsetLeft + wrap.offsetWidth / 2 - cx);
+          if (d < minD) { minD = d; closest = i; }
+        });
+        const logicalIdx = closest % N;
+        const copyNum    = Math.floor(closest / N);
+        if (logicalIdx !== activeIdx) {
+          activeIdx = logicalIdx;
+          updateUI();
+        }
+        /* Silently jump back to middle copy so there's always room to scroll either way */
+        if (copyNum !== 1) {
+          isTeleporting = true;
+          scrollToDom(N + logicalIdx, true);
+          setTimeout(() => { isTeleporting = false; }, 150);
+        }
+      }, 90);
+    });
+
+    document.getElementById('btn-prev').addEventListener('click', () => selectBeer(activeIdx - 1));
+    document.getElementById('btn-next').addEventListener('click', () => selectBeer(activeIdx + 1));
+
+    /* ── ENHANCED PRODUCT MODAL ──────────────────────────────────── */
+    const beerModal     = document.getElementById('beer-modal');
+    const modalCloseBtn = document.getElementById('modal-close-btn');
+
+    function makeChip(label, borderColor) {
+      const chip = document.createElement('span');
+      chip.className = 'product-chip';
+      chip.textContent = label;
+      chip.style.color = borderColor;
+      chip.style.borderColor = borderColor + '66';
+      chip.style.background   = borderColor + '14';
+      return chip;
+    }
+
+    function buildProductCard(b) {
+      /* Build a full Pokémon-style card matching the carousel card exactly */
+      const card = document.createElement('div');
+      card.className = 'product-pokemon-card';
+      card.style.setProperty('--card-border', b.border);
+      card.style.setProperty('--card-ill',    b.illBg);
+      card.style.setProperty('--card-glow',   b.glow);
+      card.innerHTML = `
+        <div class="card-header">
+          <div class="card-header-left">
+            <span class="card-basic-badge">CRAFT</span>
+            <span class="card-header-name">${b.name}</span>
+          </div>
+          <div class="card-hp">ABV<strong>${b.abv}%</strong></div>
+        </div>
+        <div class="card-illustration" style="background:var(--card-ill,rgba(240,240,240,0.92))">
+          <img class="card-can" src="${b.image}" alt="${b.name}" draggable="false"
+               style="animation:pokéFloat 3.4s ease-in-out infinite;">
+        </div>
+        <div class="card-type-bar">
+          <span class="card-type-dot"></span>
+          <span class="card-style-lbl">${b.style}</span>
+        </div>
+        <div class="card-body">
+          <div class="card-move-row">
+            <span class="card-move-name">${b.name}</span>
+            <span class="card-move-dmg">${b.abv}</span>
+          </div>
+          <div class="card-move-desc">${b.desc}</div>
+          <div class="card-stats">
+            ${b.stats.map(s => `
+              <div class="card-stat-row">
+                <span class="card-stat-lbl">${s.l}</span>
+                <div class="card-stat-track"><div class="card-stat-fill" style="width:${s.v}%"></div></div>
+              </div>`).join('')}
+          </div>
+        </div>
+        <div class="card-footer">
+          <div class="card-weakness-row">
+            <div class="card-weakness-item"><strong>${b.weakness}</strong>weakness</div>
+            <div class="card-weakness-item"><strong>${b.resist}</strong>resist</div>
+            <div class="card-weakness-item"><strong>★${b.retreat}</strong>retreat</div>
+          </div>
+        </div>`;
+
+      /* Tilt on mousemove */
+      card.addEventListener('mousemove', e => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width;
+        const y = (e.clientY - r.top)  / r.height;
+        card.style.setProperty('--prx', ((y - 0.5) * -14) + 'deg');
+        card.style.setProperty('--pry', ((x - 0.5) *  14) + 'deg');
+        card.style.setProperty('--phx', (x * 100) + '%');
+        card.style.setProperty('--phy', (y * 100) + '%');
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.setProperty('--prx', '0deg');
+        card.style.setProperty('--pry', '0deg');
+      });
+      return card;
+    }
+
+    function openBeerModal(idx) {
+      const b = BEERS[idx];
+
+      /* Build and inject the Pokémon card */
+      const wrap = document.getElementById('product-pokemon-card-wrap');
+      wrap.innerHTML = '';
+      wrap.appendChild(buildProductCard(b));
+
+      /* Set panel background glow */
+      const panel = document.getElementById('product-card-panel');
+      panel.style.background = b.sectionBg;
+
+      /* Populate right-panel fields */
+      document.getElementById('product-style-lbl').textContent   = b.style;
+      document.getElementById('product-modal-name').textContent  = b.name;
+      document.getElementById('product-award-text').textContent  = b.award  || '';
+      document.getElementById('product-abv-val').textContent     = b.abv + '%';
+      document.getElementById('product-vol-val').textContent     = b.vol   || '375mL';
+      document.getElementById('product-style-val').textContent   = b.style.split(' ').pop();
+      document.getElementById('product-desc').textContent        = b.desc;
+      document.getElementById('product-pairing').textContent     = b.pairing || '';
+      document.getElementById('sticky-name').textContent         = b.name;
+
+      /* Flavour chips */
+      const chipsEl = document.getElementById('product-flavour-chips');
+      chipsEl.innerHTML = '';
+      (b.flavours || []).forEach(f => chipsEl.appendChild(makeChip(f, b.border)));
+
+      /* Hop tags */
+      const hopsEl = document.getElementById('product-hops');
+      hopsEl.innerHTML = '';
+      (b.hops || []).forEach(hop => {
+        const tag = document.createElement('span');
+        tag.className = 'product-hop';
+        tag.innerHTML = `<svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2"/></svg>${hop}`;
+        hopsEl.appendChild(tag);
+      });
+
+      /* Rating (per-beer variation) */
+      const ratings = [4.3, 4.6, 4.4, 4.7, 4.5, 4.4];
+      document.getElementById('product-rating-score').textContent = ratings[idx] || '4.4';
+
+      /* Size buttons */
+      const addBtn = document.getElementById('product-add-btn');
+      addBtn.textContent = 'Add to Cart — $23.00';
+      document.querySelectorAll('.product-size-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.product-size-btn').forEach(b2 => b2.classList.remove('selected'));
+          btn.classList.add('selected');
+          addBtn.textContent = 'Add to Cart — $' + Number(btn.dataset.price).toFixed(2);
+        });
+      });
+
+      /* Reset scroll */
+      const detailPanel = document.getElementById('product-details-scroll');
+      if (detailPanel) detailPanel.scrollTop = 0;
+
+      beerModal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeBeerModal() {
+      beerModal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    modalCloseBtn.addEventListener('click', closeBeerModal);
+    beerModal.addEventListener('click', e => { if (e.target === beerModal) closeBeerModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeBeerModal(); });
+
+
+    /* ── PRODUCTS BENTO GRID ─────────────────────────────────────── */
+    const productsBento = document.getElementById('products-bento');
+    if (productsBento) {
+      BEERS.forEach((b, i) => {
+        const tile = document.createElement('div');
+        tile.className = 'bento-tile bento-tile-' + (i + 1);
+        tile.style.setProperty('--tile-bg',     b.sectionBg);
+        tile.style.setProperty('--tile-border', b.border);
+        tile.style.setProperty('--tile-glow',   b.glow);
+        tile.innerHTML = `
+          <div class="bento-bg-can">
+            <img src="${b.image}" alt="${b.name}" class="bento-can-img">
+          </div>
+          <div class="bento-tile-content">
+            <div class="bento-tile-tag">${b.style}</div>
+            <div class="bento-tile-name">${b.name}</div>
+            <div class="bento-tile-abv">${b.abv}% ABV</div>
+            <div class="bento-tile-explore">Explore</div>
+          </div>`;
+        tile.addEventListener('click', () => openBeerModal(i));
+        productsBento.appendChild(tile);
+      });
+
+      /* Brand CTA tile */
+      const ctaTile = document.createElement('div');
+      ctaTile.className = 'bento-tile bento-tile-cta';
+      ctaTile.innerHTML = `
+        <div class="bento-cta-content">
+          <div class="bento-cta-eyebrow">Philter Brewing Co.</div>
+          <div class="bento-cta-heading">The<br><em>Full</em><br>Range.</div>
+          <a href="#" class="bento-cta-btn">Shop All →</a>
+        </div>`;
+      productsBento.appendChild(ctaTile);
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft')  selectBeer(activeIdx - 1);
+      if (e.key === 'ArrowRight') selectBeer(activeIdx + 1);
+    });
+
+    /* ── BREW LAB BOOT SEQUENCE ──────────────────────────────────── */
+    (function () {
+      const overlay  = document.getElementById('brew-boot');
+      const terminal = document.getElementById('brew-terminal');
+      const bar      = document.getElementById('brew-bar');
+      const pct      = document.getElementById('brew-pct');
+      const status   = document.getElementById('brew-status');
+      if (!overlay || !terminal || !bar) return;
+
+      const lines = [
+        'LAB SYS: PHILTER BREWERY OS BOOTING',
+        'FERMENTATION TANKS: 6 VESSELS ONLINE',
+        'TEMP CTRL: 18.2°C · STABLE',
+        'GRAIN BILL: MALT ANALYSIS COMPLETE',
+        'HOP PROFILE: CASCADE · CITRA · GALAXY',
+        'QC SENSORS: CALIBRATED & VERIFIED',
+        'BREW LAB: ALL SYSTEMS GO',
+      ];
+
+      document.body.style.overflow = 'hidden';
+
+      const statusLabels = ['INITIALISING', 'LOADING', 'CALIBRATING', 'VERIFYING', 'READY'];
+      let statusIdx = 0;
+      const statusInterval = setInterval(() => {
+        statusIdx = (statusIdx + 1) % statusLabels.length;
+        if (status) status.textContent = statusLabels[statusIdx];
+      }, 600);
+
+      lines.forEach((txt, i) => {
+        const el = document.createElement('div');
+        el.className = 'brew-line' + (i === lines.length - 1 ? ' ok' : '');
+        el.textContent = txt;
+        terminal.appendChild(el);
+
+        const delay = 140 + i * 270;
+        setTimeout(() => {
+          el.classList.add('vis');
+          const progress = Math.round((i + 1) / lines.length * 100);
+          bar.style.width = progress + '%';
+          if (pct) pct.textContent = progress + '%';
+        }, delay);
+      });
+
+      const dismiss = 140 + lines.length * 270 + 450;
+      setTimeout(() => {
+        clearInterval(statusInterval);
+        if (status) status.textContent = 'ONLINE';
+        overlay.classList.add('done');
+        document.body.style.overflow = '';
+        setTimeout(() => overlay.remove(), 750);
+      }, dismiss);
+    }());
+
+  </script>
+
+</body>
+</html>

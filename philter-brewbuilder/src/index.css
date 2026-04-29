@@ -1,0 +1,15 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+@tailwind components;
+@tailwind utilities;
+
+/* Scoped box-model reset — only inside the brew builder root */
+#philter-brewbuilder-root,
+#philter-brewbuilder-root * {
+  box-sizing: border-box;
+}
+
+#philter-brewbuilder-root {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
